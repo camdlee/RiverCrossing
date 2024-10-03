@@ -1,19 +1,27 @@
 package river;
 
-import river.GameEngine.Location;
-
 public class GameObject {
 
     protected String name;
     protected Location location;
+    private String sound;
+    private boolean isDriver;
+
+
+    public GameObject(String name, Location location) {
+        this.name = name;
+        this.location = location;
+        this.sound = "";
+        this.isDriver = name.equals("Farmer");
+    }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+//    public void setName(String name) {
+//        this.name = name;
+//    }
     
     public Location getLocation() {
         return location;
@@ -24,14 +32,13 @@ public class GameObject {
     }
 
     public String getSound() {
-        switch (name) {
-        case "Wolf":
-            return "Howl";
-        case "Goose":
-            return "Honk";
-        default:
-            return "";
+        return sound;
+//        switch (name) {
+//        case "Wolf":
+//            return "Howl";
+//        case "Goose":
+//            return "Honk";
+//        default:
+//            return "";
         }
-    }
-
 }

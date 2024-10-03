@@ -1,4 +1,5 @@
 package river;
 
-public class Location {
+public enum Location {
+    START, FINISH, BOAT;
 }
