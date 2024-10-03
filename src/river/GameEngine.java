@@ -5,19 +5,19 @@ import java.util.Map;
 
 public class GameEngine {
 
-    //    private GameObject ITEM_2;
-//    private GameObject ITEM_1;
-//    private GameObject ITEM_0;
-//    private GameObject ITEM_3;
+    private Item BEANS = Item.ITEM_0;
+    private Item GOOSE = Item.ITEM_1;
+    private Item WOLF = Item.ITEM_2;
+    private Item FARMER = Item.ITEM_3;
     private Location boatLocation;
     private Map<Item, GameObject> gameObjects;
 
     public GameEngine() {
         gameObjects = new HashMap<>();
-        gameObjects.put(Item.ITEM_2, new GameObject("Wolf", Location.START));
-        gameObjects.put(Item.ITEM_1, new GameObject("Goose", Location.START));
-        gameObjects.put(Item.ITEM_0, new GameObject("Beans", Location.START));
-        gameObjects.put(Item.ITEM_3, new GameObject("Farmer", Location.START));
+        gameObjects.put(WOLF, new GameObject("Wolf", Location.START));
+        gameObjects.put(GOOSE, new GameObject("Goose", Location.START));
+        gameObjects.put(BEANS, new GameObject("Beans", Location.START));
+        gameObjects.put(FARMER, new GameObject("Farmer", Location.START));
         boatLocation = Location.START;
     }
 
@@ -66,29 +66,29 @@ public class GameEngine {
 
 
         switch (id) {
-        case ITEM_2:
+            case ITEM_2:
             // checks 1) if wolf's location is the same as the boat (START or FINISH) 2) if the Goose and Bean are also not on the boat
             // if both are true then the wolf can move onto the boat
-            if (gameObjects.get(Item.ITEM_2).getLocation() == boatLocation && gameObjects.get(Item.ITEM_1).getLocation() != Location.BOAT
-                    && gameObjects.get(Item.ITEM_0).getLocation() != Location.BOAT) {
-                gameObjects.get(Item.ITEM_2).setLocation(Location.BOAT);
+            if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
+                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
+                gameObjects.get(WOLF).setLocation(Location.BOAT);
             }
             break;
         case ITEM_1:
-            if (gameObjects.get(Item.ITEM_1).getLocation() == boatLocation && gameObjects.get(Item.ITEM_2).getLocation() != Location.BOAT
-                    && gameObjects.get(Item.ITEM_0).getLocation() != Location.BOAT) {
-                gameObjects.get(Item.ITEM_1).setLocation(Location.BOAT);
+            if (gameObjects.get(GOOSE).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
+                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
+                gameObjects.get(GOOSE).setLocation(Location.BOAT);
             }
             break;
         case ITEM_0:
-            if (gameObjects.get(Item.ITEM_0).getLocation() == boatLocation && gameObjects.get(Item.ITEM_2).getLocation() != Location.BOAT
-                    && gameObjects.get(Item.ITEM_1).getLocation() != Location.BOAT) {
-                gameObjects.get(Item.ITEM_0).setLocation(Location.BOAT);
+            if (gameObjects.get(BEANS).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
+                    && gameObjects.get(GOOSE).getLocation() != Location.BOAT) {
+                gameObjects.get(BEANS).setLocation(Location.BOAT);
             }
             break;
         case ITEM_3:
-            if (gameObjects.get(Item.ITEM_3).getLocation() == boatLocation) {
-                gameObjects.get(Item.ITEM_3).setLocation(Location.BOAT);
+            if (gameObjects.get(FARMER).getLocation() == boatLocation) {
+                gameObjects.get(FARMER).setLocation(Location.BOAT);
             }
         default: // do nothing
         }
@@ -111,36 +111,13 @@ public class GameEngine {
 
     public void unloadBoat(Item id) {
 
-//        GameObject currentObject = gameObjects.get(id);
-//
-//        // if statement to change the current location of the object from the boat to wherever the boat is: e.g. START or FINISH
-//        if(currentObject.getLocation() == Location.BOAT){
-//            currentObject.setLocation(boatLocation);
-//        }
-//
-//
-        switch (id) {
-        case ITEM_2:
-            if (gameObjects.get(Item.ITEM_2).getLocation() == Location.BOAT) {
-                gameObjects.get(Item.ITEM_2).setLocation(boatLocation);
-            }
-            break;
-        case ITEM_1:
-            if (gameObjects.get(Item.ITEM_1).getLocation() == Location.BOAT) {
-                gameObjects.get(Item.ITEM_1).setLocation(boatLocation);
-            }
-            break;
-        case ITEM_0:
-            if (gameObjects.get(Item.ITEM_0).getLocation() == Location.BOAT) {
-                gameObjects.get(Item.ITEM_0).setLocation(boatLocation);
-            }
-            break;
-        case ITEM_3:
-            if (gameObjects.get(Item.ITEM_3).getLocation() == Location.BOAT) {
-                gameObjects.get(Item.ITEM_3).setLocation(boatLocation);
-            }
-        default: // do nothing
+        GameObject currentObject = gameObjects.get(id);
+
+        // if statement to change the current location of the object from the boat to wherever the boat is: e.g. START or FINISH
+        if(currentObject.getLocation() == Location.BOAT){
+            currentObject.setLocation(boatLocation);
         }
+
     }
 
     public void rowBoat() {
@@ -153,34 +130,34 @@ public class GameEngine {
     }
 
     public boolean gameIsWon() {
-        return gameObjects.get(Item.ITEM_2).getLocation() == Location.FINISH && gameObjects.get(Item.ITEM_1).getLocation() == Location.FINISH
-                && gameObjects.get(Item.ITEM_0).getLocation() == Location.FINISH && gameObjects.get(Item.ITEM_3).getLocation() == Location.FINISH;
+        return gameObjects.get(WOLF).getLocation() == Location.FINISH && gameObjects.get(GOOSE).getLocation() == Location.FINISH
+                && gameObjects.get(BEANS).getLocation() == Location.FINISH && gameObjects.get(FARMER).getLocation() == Location.FINISH;
     }
 
     public boolean gameIsLost() {
-        if (gameObjects.get(Item.ITEM_1).getLocation() == Location.BOAT) {
+        if (gameObjects.get(GOOSE).getLocation() == Location.BOAT) {
             return false;
         }
-        if (gameObjects.get(Item.ITEM_1).getLocation() == gameObjects.get(Item.ITEM_3).getLocation()) {
+        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(FARMER).getLocation()) {
             return false;
         }
-        if (gameObjects.get(Item.ITEM_1).getLocation() == boatLocation) {
+        if (gameObjects.get(GOOSE).getLocation() == boatLocation) {
             return false;
         }
-        if (gameObjects.get(Item.ITEM_1).getLocation() == gameObjects.get(Item.ITEM_2).getLocation()) {
+        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(WOLF).getLocation()) {
             return true;
         }
-        if (gameObjects.get(Item.ITEM_1).getLocation() == gameObjects.get(Item.ITEM_0).getLocation()) {
+        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(BEANS).getLocation()) {
             return true;
         }
         return false;
     }
 
     public void resetGame() {
-        gameObjects.get(Item.ITEM_2).setLocation(Location.START);
-        gameObjects.get(Item.ITEM_1).setLocation(Location.START);
-        gameObjects.get(Item.ITEM_0).setLocation(Location.START);
-        gameObjects.get(Item.ITEM_3).setLocation(Location.START);
+        gameObjects.get(WOLF).setLocation(Location.START);
+        gameObjects.get(GOOSE).setLocation(Location.START);
+        gameObjects.get(BEANS).setLocation(Location.START);
+        gameObjects.get(FARMER).setLocation(Location.START);
         boatLocation = Location.START;
     }
 
