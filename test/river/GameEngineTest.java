@@ -38,10 +38,7 @@ public class GameEngineTest {
     public void testMidTransport() {
         GameEngine engine = new GameEngine();
         Assert.assertEquals(Location.START, engine.getItemLocation(Item.ITEM_1));
-        /*
-         * TODO Transport he goose to the other side, unload it, and check that it has
-         * the appropriate location
-         */
+
         // load goose onto boat, move boat, unload goose off boat
         engine.loadBoat(Item.ITEM_1);
         // check to see if goose is on boat

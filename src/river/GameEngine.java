@@ -63,34 +63,7 @@ public class GameEngine {
             }
 
         }
-//
-//        switch (id) {
-//            case ITEM_2:
-//            // checks 1) if wolf's location is the same as the boat (START or FINISH) 2) if the Goose and Bean are also not on the boat
-//            // if both are true then the wolf can move onto the boat
-//            if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
-//                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-//                gameObjects.get(WOLF).setLocation(Location.BOAT);
-//            }
-//            break;
-//        case ITEM_1:
-//            if (gameObjects.get(GOOSE).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
-//                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-//                gameObjects.get(GOOSE).setLocation(Location.BOAT);
-//            }
-//            break;
-//        case ITEM_0:
-//            if (gameObjects.get(BEANS).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
-//                    && gameObjects.get(GOOSE).getLocation() != Location.BOAT) {
-//                gameObjects.get(BEANS).setLocation(Location.BOAT);
-//            }
-//            break;
-//        case ITEM_3:
-//            if (gameObjects.get(FARMER).getLocation() == boatLocation) {
-//                gameObjects.get(FARMER).setLocation(Location.BOAT);
-//            }
-//        default: // do nothing
-//        }
+
     }
 
 
