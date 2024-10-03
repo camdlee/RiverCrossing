@@ -43,60 +43,57 @@ public class GameEngine {
 
     public void loadBoat(Item id) {
         // whatever GameObject is selected from map
-//        GameObject currentObject = gameObjects.get(id);
-//
-//        // need to first verify if it's location is set to
-//        boolean noOtherObjectOnBoat = true;
-//
-//        // Code below checks to see what the current object's location is
-//        // if it is on the boat, it can only true if the other objects are not on the boat
-//        if (currentObject.getLocation() == boatLocation){
-//            // need to verify that other objects are not on boat, run a for each loop to
-//            for( GameObject otherObject : gameObjects.values()){
-//                if (otherObject.getLocation() == Location.BOAT){
-//                    noOtherObjectOnBoat = false;
-//                    break;
-//                }
-//            }
-//            if(noOtherObjectOnBoat){
-//                currentObject.setLocation(Location.BOAT);
-//            }
-//
-//        }
+        GameObject currentObject = gameObjects.get(id);
 
+        // need to first verify if it's location is set to
+        boolean noOtherObjectOnBoat = true;
 
-        switch (id) {
-            case ITEM_2:
-            // checks 1) if wolf's location is the same as the boat (START or FINISH) 2) if the Goose and Bean are also not on the boat
-            // if both are true then the wolf can move onto the boat
-            if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
-                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-                gameObjects.get(WOLF).setLocation(Location.BOAT);
+        // Code below checks to see what the current object's location is
+        // if it is on the boat, it can only true if the other objects are not on the boat
+        if (currentObject.getLocation() == boatLocation){
+            // need to verify that other objects are not on boat, run a for each loop to
+            for(GameObject otherObject : gameObjects.values()){
+                if(otherObject != gameObjects.get(FARMER) && otherObject.getLocation() == Location.BOAT){
+                    noOtherObjectOnBoat = false;
+                    break;
+                }
             }
-            break;
-        case ITEM_1:
-            if (gameObjects.get(GOOSE).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
-                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-                gameObjects.get(GOOSE).setLocation(Location.BOAT);
+            if(noOtherObjectOnBoat){
+                currentObject.setLocation(Location.BOAT);
             }
-            break;
-        case ITEM_0:
-            if (gameObjects.get(BEANS).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
-                    && gameObjects.get(GOOSE).getLocation() != Location.BOAT) {
-                gameObjects.get(BEANS).setLocation(Location.BOAT);
-            }
-            break;
-        case ITEM_3:
-            if (gameObjects.get(FARMER).getLocation() == boatLocation) {
-                gameObjects.get(FARMER).setLocation(Location.BOAT);
-            }
-        default: // do nothing
+
         }
+//
+//        switch (id) {
+//            case ITEM_2:
+//            // checks 1) if wolf's location is the same as the boat (START or FINISH) 2) if the Goose and Bean are also not on the boat
+//            // if both are true then the wolf can move onto the boat
+//            if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
+//                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
+//                gameObjects.get(WOLF).setLocation(Location.BOAT);
+//            }
+//            break;
+//        case ITEM_1:
+//            if (gameObjects.get(GOOSE).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
+//                    && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
+//                gameObjects.get(GOOSE).setLocation(Location.BOAT);
+//            }
+//            break;
+//        case ITEM_0:
+//            if (gameObjects.get(BEANS).getLocation() == boatLocation && gameObjects.get(WOLF).getLocation() != Location.BOAT
+//                    && gameObjects.get(GOOSE).getLocation() != Location.BOAT) {
+//                gameObjects.get(BEANS).setLocation(Location.BOAT);
+//            }
+//            break;
+//        case ITEM_3:
+//            if (gameObjects.get(FARMER).getLocation() == boatLocation) {
+//                gameObjects.get(FARMER).setLocation(Location.BOAT);
+//            }
+//        default: // do nothing
+//        }
     }
 
-    //TODO: Write a helper method called transport that takes an item. The method should
-    // transport the item from one side of the river to the other. Use it to simplify
-    // some of the test cases in which an item is transported.
+
     public void transport(Item id){
 
         GameObject currentObject = gameObjects.get(id);
