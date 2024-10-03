@@ -5,12 +5,12 @@ import java.util.Map;
 
 public class GameEngine {
 
-    private Item BEANS = Item.ITEM_0;
-    private Item GOOSE = Item.ITEM_1;
-    private Item WOLF = Item.ITEM_2;
-    private Item FARMER = Item.ITEM_3;
+    private final Item BEANS = Item.ITEM_0;
+    private final Item GOOSE = Item.ITEM_1;
+    private final Item WOLF = Item.ITEM_2;
+    private final Item FARMER = Item.ITEM_3;
     private Location boatLocation;
-    private Map<Item, GameObject> gameObjects;
+    private final Map<Item, GameObject> gameObjects;
 
     public GameEngine() {
         gameObjects = new HashMap<>();
