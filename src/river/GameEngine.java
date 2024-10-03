@@ -21,9 +21,6 @@ public class GameEngine {
         boatLocation = Location.START;
     }
 
-    // TODO: Change the method names getName, getLocation, and getSound to getItemName,
-    //  getItemLocation, and getItemSound. This will make it clear that these methods
-    //  just call through to the game object getters.
 
     public String getItemName(Item id) {
         return gameObjects.get(id).getName();
@@ -42,25 +39,39 @@ public class GameEngine {
     }
 
     public void loadBoat(Item id) {
-        // whatever GameObject is selected from map
+        // whatever GameObject is selected on GUI
         GameObject currentObject = gameObjects.get(id);
 
-        // need to first verify if it's location is set to
         boolean noOtherObjectOnBoat = true;
 
         // Code below checks to see what the current object's location is
-        // if it is on the boat, it can only true if the other objects are not on the boat
+        // if it is at the same location as the boat
         if (currentObject.getLocation() == boatLocation){
-            // need to verify that other objects are not on boat, run a for each loop to
-            for(GameObject otherObject : gameObjects.values()){
-                if(otherObject != gameObjects.get(FARMER) && otherObject.getLocation() == Location.BOAT){
-                    noOtherObjectOnBoat = false;
-                    break;
-                }
-            }
-            if(noOtherObjectOnBoat){
-                currentObject.setLocation(Location.BOAT);
-            }
+//            System.out.println(currentObject.getName() + " getting onto the boat");
+            currentObject.setLocation(Location.BOAT);
+//            if(currentObject != gameObjects.get(FARMER)) {
+//                //for any object that's not a farmer, we have to see where the other objects are
+//
+//            } else{
+//                currentObject.setLocation(Location.BOAT);
+//            }
+
+//            // need to verify that other objects are not on boat (except for the farmer), run a for each loop to
+//            for(GameObject otherObject : gameObjects.values()){
+//                if(otherObject != gameObjects.get(FARMER)){
+//                    if(otherObject.getLocation() == Location.BOAT) {
+//                        noOtherObjectOnBoat = false;
+//                        break;
+//                    }
+//                else{
+//                    break;
+//                        }
+//                }
+//            }
+//            if(noOtherObjectOnBoat){
+//                System.out.println(currentObject.getName() + " getting onto the boat");
+//                currentObject.setLocation(Location.BOAT);
+//            }
 
         }
 
