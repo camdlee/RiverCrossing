@@ -115,6 +115,14 @@ public class GameEngine {
     // transport the item from one side of the river to the other. Use it to simplify
     // some of the test cases in which an item is transported.
     public void transport(Item id){
+        // takes in a game object
+        GameObject currentObject = gameObjects.get(id);
+
+        if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.START){
+            boatLocation = Location.FINISH;
+        } else if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.FINISH){
+            boatLocation = Location.START;
+        }
 
     }
 

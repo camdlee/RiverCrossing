@@ -15,19 +15,13 @@ public class GameEngineTest {
         engine = new GameEngine();
     }
 
-//     TODO: Rename the testObject method to testObjectCallThroughs. Instead of creating
-//      game-objects, test the call through methods in the game-engine class. For example,
-//      instead of testing whether farmer.getName is "Farmer", test whether
-//      engine.getItemName(Item.FARMER) is "Farmer".
-
     @Test
     public void testObjectCallThroughs() {
-//        GameObject farmer = new GameObject("Farmer", Location.START);
 
         Assert.assertEquals("Farmer", engine.getItemName(Item.FARMER));
         Assert.assertEquals(Location.START, engine.getItemLocation(Item.FARMER));
         Assert.assertEquals("", engine.getItemSound(Item.FARMER));
-        /* TODO Check getters for wolf, goose, and beans */
+
         Assert.assertEquals("Wolf", engine.getItemName(Item.WOLF));
         Assert.assertEquals(Location.START, engine.getItemLocation(Item.WOLF));
         Assert.assertEquals("", engine.getItemSound(Item.WOLF));
@@ -46,11 +40,20 @@ public class GameEngineTest {
     public void testMidTransport() {
         GameEngine engine = new GameEngine();
         Assert.assertEquals(Location.START, engine.getItemLocation(Item.GOOSE));
-
         /*
          * TODO Transport he goose to the other side, unload it, and check that it has
          * the appropriate location
          */
+        // load goose onto boat, move boat, unload goose off boat
+        engine.loadBoat(Item.GOOSE);
+        // check to see if goose is on boat
+        Assert.assertEquals(Location.BOAT, engine.getItemLocation(Item.GOOSE));
+
+        engine.transport(Item.GOOSE);
+        engine.unloadBoat(Item.GOOSE);
+
+        // goose should be at finish
+        Assert.assertEquals(Location.FINISH, engine.getItemLocation(Item.GOOSE));
     }
 
     @Test
