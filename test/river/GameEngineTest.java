@@ -37,6 +37,27 @@ public class GameEngineTest {
         Assert.assertEquals("", engine.getItemSound(BEANS));
 
     }
+    @Test
+    public void testLoadBoatWolf() {
+        // test for wolf location = boat location
+        Assert.assertEquals(engine.getItemLocation(WOLF), engine.getBoatLocation());
+
+        // load boat with wolf
+        engine.loadBoat(WOLF);
+        // check for wolf's new location == boat
+        Assert.assertEquals(engine.getItemLocation(WOLF), Location.BOAT);
+
+        //No other items can get onto boat EXCEPT farmer
+        engine.loadBoat(BEANS);
+        Assert.assertFalse(engine.getItemLocation(BEANS) == Location.BOAT);
+
+        engine.loadBoat(GOOSE);
+        Assert.assertFalse(engine.getItemLocation(GOOSE) == Location.BOAT);
+
+        engine.loadBoat(FARMER);
+        Assert.assertTrue(engine.getItemLocation(FARMER) == Location.BOAT);
+    }
+
 
     @Test
     public void testMidTransport() {

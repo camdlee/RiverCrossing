@@ -42,40 +42,49 @@ public class GameEngine {
         // whatever GameObject is selected on GUI
         GameObject currentObject = gameObjects.get(id);
 
-        boolean noOtherObjectOnBoat = true;
+//        case WOLF:
+//                if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
+//                        && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
+//                    gameObjects.get(WOLF).setLocation(Location.BOAT);
+//                }
+//                break;
+        // break down of code:
+        // when we get to the current object
+        // first check the location, if the location of the current object matches the boat location == true
+        // also need to check other gameObject's location, as long as every other object EXCEPT the farmer is NOT on the boat
+        // then the current object can be moved to the boat
+
+        // need a boolean statement to tell us is other objects are on the boat
+        boolean noOtherObjectOnBoat = false;
+
+        // Use counter to verify that other objects are not on boat
+        // based on size of map - we are excluding farmer and current object
+        int numObjectsNotOnBoat = 0;
 
         // Code below checks to see what the current object's location is
         // if it is at the same location as the boat
-        if (currentObject.getLocation() == boatLocation){
-//            System.out.println(currentObject.getName() + " getting onto the boat");
-            currentObject.setLocation(Location.BOAT);
-//            if(currentObject != gameObjects.get(FARMER)) {
-//                //for any object that's not a farmer, we have to see where the other objects are
-//
-//            } else{
-//                currentObject.setLocation(Location.BOAT);
-//            }
-
-//            // need to verify that other objects are not on boat (except for the farmer), run a for each loop to
-//            for(GameObject otherObject : gameObjects.values()){
-//                if(otherObject != gameObjects.get(FARMER)){
-//                    if(otherObject.getLocation() == Location.BOAT) {
-//                        noOtherObjectOnBoat = false;
-//                        break;
-//                    }
-//                else{
-//                    break;
-//                        }
-//                }
-//            }
-//            if(noOtherObjectOnBoat){
-//                System.out.println(currentObject.getName() + " getting onto the boat");
-//                currentObject.setLocation(Location.BOAT);
-//            }
-
+        if (currentObject.getLocation() == boatLocation) {
+            System.out.println("Current Object: " + currentObject.getName());
+            System.out.println("Current Location: " + currentObject.getLocation());
+            //check where the locations of the other objects
+            for (GameObject otherObject : gameObjects.values()) {
+                System.out.println("Checking other object: " + otherObject.getName());
+                System.out.println("Current Location: " + otherObject.getLocation());
+                // exception for farmer, because the boat needs the farmer to be on
+                if (!otherObject.getName().equals("Farmer") && otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
+                    numObjectsNotOnBoat++;
+                }
+            }
         }
 
+        // if it is true that no other object is on the
+        if (numObjectsNotOnBoat == (gameObjects.size()-2)) {
+            currentObject.setLocation(Location.BOAT);
+        } else if(currentObject.getName().equals("Farmer")) {
+            currentObject.setLocation(Location.BOAT);
+        }
     }
+
 
 
     public void transport(Item id){
