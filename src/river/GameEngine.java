@@ -1,5 +1,6 @@
 package river;
 
+import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,15 +24,15 @@ public class GameEngine {
 
 
     public String getItemName(Item id) {
-        return gameObjects.get(id).getName();
+        return gameObjects.get(id).getLabel();
     }
 
     public Location getItemLocation(Item id) {
         return gameObjects.get(id).getLocation();
     }
 
-    public String getItemSound(Item id) {
-        return gameObjects.get(id).getSound();
+    public Color getItemColor(Item id) {
+        return gameObjects.get(id).getColor();
     }
 
     public Location getBoatLocation() {
@@ -64,14 +65,14 @@ public class GameEngine {
         // Code below checks to see what the current object's location is
         // if it is at the same location as the boat
         if (currentObject.getLocation() == boatLocation) {
-            System.out.println("Current Object: " + currentObject.getName());
+            System.out.println("Current Object: " + currentObject.getLabel());
             System.out.println("Current Location: " + currentObject.getLocation());
             //check where the locations of the other objects
             for (GameObject otherObject : gameObjects.values()) {
-                System.out.println("Checking other object: " + otherObject.getName());
+                System.out.println("Checking other object: " + otherObject.getLabel());
                 System.out.println("Current Location: " + otherObject.getLocation());
                 // exception for farmer, because the boat needs the farmer to be on
-                if (!otherObject.getName().equals("Farmer") && otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
+                if (!otherObject.getLabel().equalsIgnoreCase("farmer") && otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
                     numObjectsNotOnBoat++;
                 }
             }
@@ -80,7 +81,7 @@ public class GameEngine {
         // if it is true that no other object is on the
         if (numObjectsNotOnBoat == (gameObjects.size()-2)) {
             currentObject.setLocation(Location.BOAT);
-        } else if(currentObject.getName().equals("Farmer")) {
+        } else if(currentObject.getLabel().equals("Farmer")) {
             currentObject.setLocation(Location.BOAT);
         }
     }

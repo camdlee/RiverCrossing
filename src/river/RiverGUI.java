@@ -87,21 +87,21 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     public void paintObjectsOnLeft(Graphics g) {
 
-        if (engine.getItemLocation(Item.ITEM_3) == Location.START) {
+        if (engine.getItemLocation(Item.ITEM_3).isAtStart()) {
             g.setColor(Color.MAGENTA);
             g.fillRect(80, 215, 50, 50);
         }
-        if (engine.getItemLocation(Item.ITEM_2) == Location.START) {
+        if (engine.getItemLocation(Item.ITEM_2).isAtStart()) {
             g.setColor(Color.CYAN);
             g.fillRect(20, 215, 50, 50);
             paintStringInRectangle("W", 20, 215, 50, 50, g);
         }
-        if (engine.getItemLocation(Item.ITEM_1) == Location.START) {
+        if (engine.getItemLocation(Item.ITEM_1).isAtStart()) {
             g.setColor(Color.CYAN);
             g.fillRect(20, 275, 50, 50);
             paintStringInRectangle("G", 20, 275, 50, 50, g);
         }
-        if (engine.getItemLocation(Item.ITEM_0) == Location.START) {
+        if (engine.getItemLocation(Item.ITEM_0).isAtStart()) {
             g.setColor(Color.CYAN);
             g.fillRect(80, 275, 50, 50);
             paintStringInRectangle("B", 80, 275, 50, 50, g);
@@ -110,21 +110,21 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     public void paintObjectsOnRight(Graphics g) {
 
-        if (engine.getItemLocation(Item.ITEM_3) == Location.FINISH) {
+        if (engine.getItemLocation(Item.ITEM_3).isAtFinish()) {
             g.setColor(Color.MAGENTA);
             g.fillRect(730, 215, 50, 50);
         }
-        if (engine.getItemLocation(Item.ITEM_2) == Location.FINISH) {
+        if (engine.getItemLocation(Item.ITEM_2).isAtFinish()) {
             g.setColor(Color.CYAN);
             g.fillRect(670, 215, 50, 50);
             paintStringInRectangle("W", 670, 215, 50, 50, g);
         }
-        if (engine.getItemLocation(Item.ITEM_1) == Location.FINISH) {
+        if (engine.getItemLocation(Item.ITEM_1).isAtFinish()) {
             g.setColor(Color.CYAN);
             g.fillRect(670, 275, 50, 50);
             paintStringInRectangle("G", 670, 275, 50, 50, g);
         }
-        if (engine.getItemLocation(Item.ITEM_0) == Location.FINISH) {
+        if (engine.getItemLocation(Item.ITEM_0).isAtFinish()) {
             g.setColor(Color.CYAN);
             g.fillRect(730, 275, 50, 50);
             paintStringInRectangle("B", 730, 275, 50, 50, g);
@@ -132,49 +132,50 @@ public class RiverGUI extends JPanel implements MouseListener {
     }
 
     public void paintObjectsOnBoat(Graphics g) {
-        if (engine.getBoatLocation() == Location.START) {
+        if (engine.getBoatLocation().isAtStart()) {
             g.setColor(Color.ORANGE);
             g.fillRect(140, 275, 110, 50);
-            if (engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 g.setColor(Color.MAGENTA);
                 g.fillRect(140, 215, 50, 50);
             }
-            if (engine.getItemLocation(Item.ITEM_2) == Location.BOAT) {
+            if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(200, 215, 50, 50);
                 paintStringInRectangle("W", 200, 215, 50, 50, g);
-            } else if (engine.getItemLocation(Item.ITEM_1) == Location.BOAT) {
+            } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(200, 215, 50, 50);
                 paintStringInRectangle("G", 200, 215, 50, 50, g);
-            } else if (engine.getItemLocation(Item.ITEM_0) == Location.BOAT) {
+            } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(200, 215, 50, 50);
                 paintStringInRectangle("B", 200, 215, 50, 50, g);
             }
         }
-        if (engine.getBoatLocation() == Location.FINISH) {
+        if (engine.getBoatLocation().isAtFinish()) {
             g.setColor(Color.ORANGE);
             g.fillRect(550, 275, 110, 50);
-            if (engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 g.setColor(Color.MAGENTA);
                 g.fillRect(550, 215, 50, 50);
             }
-            if (engine.getItemLocation(Item.ITEM_2) == Location.BOAT) {
+            if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(610, 215, 50, 50);
                 paintStringInRectangle("W", 610, 215, 50, 50, g);
-            } else if (engine.getItemLocation(Item.ITEM_1) == Location.BOAT) {
+            } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(610, 215, 50, 50);
                 paintStringInRectangle("G", 610, 215, 50, 50, g);
-            } else if (engine.getItemLocation(Item.ITEM_0) == Location.BOAT) {
+            } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
                 g.setColor(Color.CYAN);
                 g.fillRect(610, 215, 50, 50);
                 paintStringInRectangle("B", 610, 215, 50, 50, g);
             }
         }
     }
+
 
     public void paintStringInRectangle(String str, int x, int y, int width, int height, Graphics g) {
         g.setColor(Color.BLACK);
@@ -260,71 +261,71 @@ public class RiverGUI extends JPanel implements MouseListener {
         }
 
         if (leftFarmerRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_3) == Location.START) {
+            if (engine.getItemLocation(Item.ITEM_3).isAtStart()) {
                 engine.loadBoat(Item.ITEM_3);
             }
         } else if (leftWolfRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_2) == Location.START) {
+            if (engine.getItemLocation(Item.ITEM_2).isAtStart()) {
                 engine.loadBoat(Item.ITEM_2);
             }
         } else if (leftGooseRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_1) == Location.START) {
+            if (engine.getItemLocation(Item.ITEM_1).isAtStart()) {
                 engine.loadBoat(Item.ITEM_1);
             }
         } else if (leftBeansRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_0) == Location.START) {
+            if (engine.getItemLocation(Item.ITEM_0).isAtStart()) {
                 engine.loadBoat(Item.ITEM_0);
             }
         } else if (leftBoatDriverRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.START && engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtStart() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 engine.unloadBoat(Item.ITEM_3);
             }
         } else if (leftBoatPassengerRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.START) {
-                if (engine.getItemLocation(Item.ITEM_2) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtStart()) {
+                if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_2);
-                } else if (engine.getItemLocation(Item.ITEM_1) == Location.BOAT) {
+                } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_1);
-                } else if (engine.getItemLocation(Item.ITEM_0) == Location.BOAT) {
+                } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_0);
                 }
             }
         } else if (leftBoatRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.START && engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtStart() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 engine.rowBoat();
             }
         } else if (rightFarmerRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_3) == Location.FINISH) {
+            if (engine.getItemLocation(Item.ITEM_3).isAtFinish()) {
                 engine.loadBoat(Item.ITEM_3);
             }
         } else if (rightWolfRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_2) == Location.FINISH) {
+            if (engine.getItemLocation(Item.ITEM_2).isAtFinish()) {
                 engine.loadBoat(Item.ITEM_2);
             }
         } else if (rightGooseRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_1) == Location.FINISH) {
+            if (engine.getItemLocation(Item.ITEM_1).isAtFinish()) {
                 engine.loadBoat(Item.ITEM_1);
             }
         } else if (rightBeansRect.contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_0) == Location.FINISH) {
+            if (engine.getItemLocation(Item.ITEM_0).isAtFinish()) {
                 engine.loadBoat(Item.ITEM_0);
             }
         } else if (rightBoatDriverRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.FINISH && engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 engine.unloadBoat(Item.ITEM_3);
             }
         } else if (rightBoatPassengerRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.FINISH) {
-                if (engine.getItemLocation(Item.ITEM_2) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtFinish()) {
+                if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_2);
-                } else if (engine.getItemLocation(Item.ITEM_1) == Location.BOAT) {
+                } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_1);
-                } else if (engine.getItemLocation(Item.ITEM_0) == Location.BOAT) {
+                } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
                     engine.unloadBoat(Item.ITEM_0);
                 }
             }
         } else if (rightBoatRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation() == Location.FINISH && engine.getItemLocation(Item.ITEM_3) == Location.BOAT) {
+            if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
                 engine.rowBoat();
             }
         } else {

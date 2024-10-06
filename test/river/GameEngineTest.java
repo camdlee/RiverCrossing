@@ -4,6 +4,8 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.awt.*;
+
 public class GameEngineTest {
 
     private GameEngine engine;
@@ -22,19 +24,19 @@ public class GameEngineTest {
 
         Assert.assertEquals("Farmer", engine.getItemName(FARMER));
         Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
-        Assert.assertEquals("", engine.getItemSound(FARMER));
+        Assert.assertEquals(Color.MAGENTA, engine.getItemColor(FARMER));
 
         Assert.assertEquals("Wolf", engine.getItemName(WOLF));
         Assert.assertEquals(Location.START, engine.getItemLocation(WOLF));
-        Assert.assertEquals("", engine.getItemSound(WOLF));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(WOLF));
 
         Assert.assertEquals("Goose", engine.getItemName(GOOSE));
         Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
-        Assert.assertEquals("", engine.getItemSound(GOOSE));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(GOOSE));
 
         Assert.assertEquals("Beans", engine.getItemName(BEANS));
         Assert.assertEquals(Location.START, engine.getItemLocation(BEANS));
-        Assert.assertEquals("", engine.getItemSound(BEANS));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(BEANS));
 
     }
     @Test

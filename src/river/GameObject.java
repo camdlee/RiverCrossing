@@ -1,28 +1,30 @@
 package river;
 
+import java.awt.*;
+
 public class GameObject {
 
-    protected String name;
+    protected String label;
     protected Location location;
-    private String sound;
+    private Color color;
     private boolean isDriver;
 
 
-    public GameObject(String name, Location location) {
-        this.name = name;
+    public GameObject(String label, Location location) {
+        this.label = label;
         this.location = location;
-        this.sound = "";
-        this.isDriver = name.equals("Farmer");
+        this.isDriver = label.equalsIgnoreCase("farmer");
+        if(label.equalsIgnoreCase("farmer")) {
+            this.color = Color.MAGENTA;
+        }else {
+            this.color = Color.CYAN;
+        }
     }
 
-    public String getName() {
-        return name;
+    public String getLabel() {
+        return label;
     }
 
-//    public void setName(String name) {
-//        this.name = name;
-//    }
-    
     public Location getLocation() {
         return location;
     }
@@ -31,14 +33,7 @@ public class GameObject {
         this.location = loc;
     }
 
-    public String getSound() {
-        return sound;
-//        switch (name) {
-//        case "Wolf":
-//            return "Howl";
-//        case "Goose":
-//            return "Honk";
-//        default:
-//            return "";
+    public Color getColor() {
+        return color;
         }
 }
