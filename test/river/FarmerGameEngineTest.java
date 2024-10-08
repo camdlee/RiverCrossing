@@ -146,12 +146,7 @@ public class FarmerGameEngineTest {
         engine.rowBoat();
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        /*
-         * TODO The steps above are the first two steps in a winning game, complete the
-         * steps and check that the game is won.
-         */
-        //pick up beans or wolf
+
         engine.loadBoat(BEANS);
         engine.rowBoat();
         engine.unloadBoat(BEANS);

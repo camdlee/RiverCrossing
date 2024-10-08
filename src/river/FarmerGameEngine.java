@@ -41,6 +41,7 @@ public class FarmerGameEngine {
 
     public void setItemLocation(Item id, Location loc) { gameObjects.get(id).setLocation(loc); }
 
+
     public void loadBoat(Item id) {
         // whatever GameObject is selected on GUI
         GameObject currentObject = gameObjects.get(id);
@@ -58,17 +59,15 @@ public class FarmerGameEngine {
             for (GameObject otherObject : gameObjects.values()) {
 //                System.out.println("Checking other object: " + otherObject.getLabel());
 //                System.out.println("Current Location: " + otherObject.getLocation());
-                // exception for farmer, because the boat needs the farmer to be on
-                if (!otherObject.isDriver() && otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
+
+                if (otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
                     numObjectsNotOnBoat++;
                 }
             }
         }
 
         // if it is true that no other object is on the
-        if (numObjectsNotOnBoat >= (gameObjects.size()-2)) {
-            currentObject.setLocation(Location.BOAT);
-        } else if(currentObject.isDriver()) {
+        if (numObjectsNotOnBoat >= 2) {
             currentObject.setLocation(Location.BOAT);
         }
     }
@@ -100,20 +99,22 @@ public class FarmerGameEngine {
 
     public void rowBoat() {
         assert (boatLocation != Location.BOAT);
-        if (boatLocation == Location.START) {
-            boatLocation = Location.FINISH;
-        } else {
-            boatLocation = Location.START;
+        if(gameObjects.get(FARMER).getLocation().isOnBoat()){
+            if (boatLocation == Location.START) {
+                boatLocation = Location.FINISH;
+            } else {
+                boatLocation = Location.START;
+            }
         }
     }
 
     public boolean gameIsWon() {
-        return gameObjects.get(WOLF).getLocation() == Location.FINISH && gameObjects.get(GOOSE).getLocation() == Location.FINISH
-                && gameObjects.get(BEANS).getLocation() == Location.FINISH && gameObjects.get(FARMER).getLocation() == Location.FINISH;
+        return gameObjects.get(WOLF).getLocation().isAtFinish() && gameObjects.get(GOOSE).getLocation().isAtFinish()
+                && gameObjects.get(BEANS).getLocation().isAtFinish() && gameObjects.get(FARMER).getLocation().isAtFinish();
     }
 
     public boolean gameIsLost() {
-        if (gameObjects.get(GOOSE).getLocation() == Location.BOAT) {
+        if (gameObjects.get(GOOSE).getLocation().isOnBoat()) {
             return false;
         }
         if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(FARMER).getLocation()) {
