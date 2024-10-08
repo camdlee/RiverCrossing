@@ -79,7 +79,7 @@ public class GameEngine {
         }
 
         // if it is true that no other object is on the
-        if (numObjectsNotOnBoat == (gameObjects.size()-2)) {
+        if (numObjectsNotOnBoat >= (gameObjects.size()-2)) {
             currentObject.setLocation(Location.BOAT);
         } else if(currentObject.isDriver()) {
             currentObject.setLocation(Location.BOAT);
