@@ -22,23 +22,73 @@ public class FarmerGameEngineTest {
     @Test
     public void testObjectCallThroughs() {
 
-        Assert.assertEquals("Farmer", engine.getItemLabel(FARMER));
+        Assert.assertEquals("F", engine.getItemLabel(FARMER));
         Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
         Assert.assertEquals(Color.MAGENTA, engine.getItemColor(FARMER));
 
-        Assert.assertEquals("Wolf", engine.getItemLabel(WOLF));
+        Assert.assertEquals("W", engine.getItemLabel(WOLF));
         Assert.assertEquals(Location.START, engine.getItemLocation(WOLF));
         Assert.assertEquals(Color.CYAN, engine.getItemColor(WOLF));
 
-        Assert.assertEquals("Goose", engine.getItemLabel(GOOSE));
+        Assert.assertEquals("G", engine.getItemLabel(GOOSE));
         Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
         Assert.assertEquals(Color.CYAN, engine.getItemColor(GOOSE));
 
-        Assert.assertEquals("Beans", engine.getItemLabel(BEANS));
+        Assert.assertEquals("B", engine.getItemLabel(BEANS));
         Assert.assertEquals(Location.START, engine.getItemLocation(BEANS));
         Assert.assertEquals(Color.CYAN, engine.getItemColor(BEANS));
 
     }
+    @Test
+    public void testGetItemIsDriver(){
+        Assert.assertTrue(engine.getItemIsDriver(FARMER));
+        Assert.assertFalse(engine.getItemIsDriver(GOOSE));
+        Assert.assertFalse(engine.getItemIsDriver(WOLF));
+        Assert.assertFalse(engine.getItemIsDriver(BEANS));
+    }
+
+    @Test
+    public void testSetItemLocation(){
+        Assert.assertEquals(Location.START, engine.getItemLocation(BEANS));
+        engine.setItemLocation(BEANS, Location.BOAT);
+        Assert.assertEquals(Location.BOAT, engine.getItemLocation(BEANS));
+
+        Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
+        engine.setItemLocation(GOOSE, Location.FINISH);
+        Assert.assertEquals(Location.FINISH, engine.getItemLocation(GOOSE));
+
+        Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
+        engine.setItemLocation(FARMER, Location.BOAT);
+        Assert.assertEquals(Location.BOAT, engine.getItemLocation(FARMER));
+    }
+
+    @Test
+    public void testGetBoatLocation(){
+        Assert.assertEquals(Location.START, engine.getBoatLocation());
+
+        engine.rowBoat();
+        Assert.assertEquals(Location.FINISH, engine.getBoatLocation());
+    }
+
+    @Test
+    public void testLoadBoat(){
+        Assert.assertEquals(Location.START, engine.getItemLocation(BEANS));
+        Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
+        Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
+
+        engine.loadBoat(BEANS);
+        Assert.assertEquals(Location.BOAT, engine.getItemLocation(BEANS));
+
+        engine.loadBoat(FARMER);
+        Assert.assertEquals(Location.BOAT, engine.getItemLocation(FARMER));
+
+        engine.loadBoat(WOLF);
+        Assert.assertEquals(Location.START, engine.getItemLocation(WOLF));
+
+        engine.loadBoat(GOOSE);
+        Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
+    }
+
     @Test
     public void testLoadBoatWolf() {
         // test for wolf location = boat location

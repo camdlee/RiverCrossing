@@ -15,10 +15,10 @@ public class FarmerGameEngine {
 
     public FarmerGameEngine() {
         gameObjects = new HashMap<>();
-        gameObjects.put(WOLF, new GameObject("Wolf", Location.START));
-        gameObjects.put(GOOSE, new GameObject("Goose", Location.START));
-        gameObjects.put(BEANS, new GameObject("Beans", Location.START));
-        gameObjects.put(FARMER, new GameObject("Farmer", Location.START));
+        gameObjects.put(WOLF, new GameObject("W", Location.START));
+        gameObjects.put(GOOSE, new GameObject("G", Location.START));
+        gameObjects.put(BEANS, new GameObject("B", Location.START));
+        gameObjects.put(FARMER, new GameObject("F", Location.START));
         boatLocation = Location.START;
     }
 
@@ -37,28 +37,13 @@ public class FarmerGameEngine {
 
     public boolean getItemIsDriver(Item id) { return gameObjects.get(id).isDriver(); }
 
-    public Location getBoatLocation() {
-        return boatLocation;
-    }
+    public Location getBoatLocation() { return boatLocation; }
+
+    public void setItemLocation(Item id, Location loc) { gameObjects.get(id).setLocation(loc); }
 
     public void loadBoat(Item id) {
         // whatever GameObject is selected on GUI
         GameObject currentObject = gameObjects.get(id);
-
-//        case WOLF:
-//                if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
-//                        && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-//                    gameObjects.get(WOLF).setLocation(Location.BOAT);
-//                }
-//                break;
-        // break down of code:
-        // when we get to the current object
-        // first check the location, if the location of the current object matches the boat location == true
-        // also need to check other gameObject's location, as long as every other object EXCEPT the farmer is NOT on the boat
-        // then the current object can be moved to the boat
-
-        // need a boolean statement to tell us is other objects are on the boat
-        boolean noOtherObjectOnBoat = false;
 
         // Use counter to verify that other objects are not on boat
         // based on size of map - we are excluding farmer and current object

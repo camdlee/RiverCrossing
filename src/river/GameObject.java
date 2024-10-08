@@ -13,12 +13,12 @@ public class GameObject {
     public GameObject(String label, Location location) {
         this.label = label;
         this.location = location;
-        if(label.equalsIgnoreCase("farmer")){
+        if(label.equalsIgnoreCase("f")){
             this.isDriver = true;
         }
-        if(label.equalsIgnoreCase("farmer")) {
+        if(label.equalsIgnoreCase("f")) {
             this.color = Color.MAGENTA;
-        }else {
+        } else {
             this.color = Color.CYAN;
         }
     }
