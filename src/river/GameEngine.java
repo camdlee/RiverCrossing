@@ -35,6 +35,8 @@ public class GameEngine {
         return gameObjects.get(id).getColor();
     }
 
+    public boolean getItemIsDriver(Item id) { return gameObjects.get(id).isDriver(); }
+
     public Location getBoatLocation() {
         return boatLocation;
     }

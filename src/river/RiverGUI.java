@@ -41,7 +41,6 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     // Storing all the item rectangles in an array
     private Rectangle[] itemRects = new Rectangle[Item.values().length];
-    private Rectangle[] rectsOnBoat = new Rectangle[2];
     private Rectangle item3Rect;
     private Rectangle item2Rect;
     private Rectangle item1Rect;
@@ -89,13 +88,15 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     @Override
     public void paintComponent(Graphics g) {
-
+        // calculates locations for all items and boat
         refreshItemRectangles(); // based on model
         refreshBoatRectangle(); // based on model
 
+        // establishes the color and size of the background
         g.setColor(Color.GRAY);
         g.fillRect(0, 0, this.getWidth(), this.getHeight());
 
+        // paints all items + boat for the Farmer game
         paintItem(g, Item.ITEM_0);
         paintItem(g, Item.ITEM_1);
         paintItem(g, Item.ITEM_2);
@@ -120,40 +121,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         }
     }
 
-//    @Override
-//    public void paintComponent(Graphics g) {
-//
-//        // Paint the background of the window gray
-//        g.setColor(Color.GRAY);
-//        // the fill rectangle origin point is at 0, 0 (top left corner of window) & fills the entire width and height
-//        g.fillRect(0, 0, this.getWidth(), this.getHeight());
-//
-//        // renders the objects on the left side of the window
-//        paintObjectsOnLeft(g);
-//        // renders the objects on the right side of the window
-//        paintObjectsOnRight(g);
-//        // renders the objects on the boat
-//        paintObjectsOnBoat(g);
-//        // initialize the string message that will be displayed if won or lost
-//        String message = "";
-//
-//        // triggers if game is won or lost
-//        if (engine.gameIsLost()) {
-//            message = "You Lost!";
-//            restart = true;
-//        }
-//        if (engine.gameIsWon()) {
-//            message = "You Won!";
-//            restart = true;
-//        }
-//        paintMessage(message, g);
-//        if (restart) {
-//            paintRestartButton(g);
-//        }
-//
-//    }
-
-    // calculate the coordinates of each item rectangle and store them in our list
+    // function to calculate the coordinates of each item rectangle and store them in itemRects[] array
     public void refreshItemRectangles(){
         // looping through the items
         for(Item item : Item.values()){
@@ -177,11 +145,11 @@ public class RiverGUI extends JPanel implements MouseListener {
                 }
             }
 
-            System.out.println("Current Location of " + item + " : " + itemRects[index].getLocation());
+//            System.out.println("Current Location of " + item + " : " + itemRects[index].getLocation());
         }
     }
 
-    // calculate the coordinates of boat rectangle
+    // function to calculate the coordinates of boat rectangle
     public void refreshBoatRectangle(){
         // access boat location from engine
         if(engine.getBoatLocation().isAtStart()){
@@ -192,9 +160,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         }
     }
 
-    // paint item should replace paintObjectsOnLeft, paintObjectsOnRight, paintObjectsOnBoat
-    // eliminates repeated code used throughout different methods
-    // from item i, we can access the item label and color
+    // function that paints the rectangle for each item and the text identifier (label)
     public void paintItem(Graphics g, Item i){
         // need to access the coordinates from the list itemRects[]
         Rectangle currentRect = itemRects[i.ordinal()];
@@ -207,21 +173,22 @@ public class RiverGUI extends JPanel implements MouseListener {
         paintRectangle(g, currentColor, currentLabel, currentRect);
     }
 
-    // paint boat is strictly for rendering the boat
+    // function that paints the boat
     public void paintBoat(Graphics g){
         g.setColor(Color.ORANGE);
         g.fillRect(boatRect.x, boatRect.y, boatRect.width, boatRect.height);
-
     }
 
+    // function that paints any rectangle (items and restart button)
     public void paintRectangle(Graphics g, Color color, String label, Rectangle rect){
-        //arguments to paintRectangle are - Graphics, Color, label, and Rectangle
-        // creating rectangle
+
+        // set color, set origin point of rect, set size of rect
         g.setColor(color);
         g.fillRect(rect.x, rect.y, rect.width, rect.height);
 
         // Driver does not need string label, color is different
         // Conditional checks if the current item is not
+        // TODO: refactor to not use label - should depend on isDriver()
         if(!label.equalsIgnoreCase(engine.getItemLabel(Item.ITEM_3))){
             // adding string character to inside of rectangle
             g.setColor(Color.BLACK);
@@ -309,22 +276,6 @@ public class RiverGUI extends JPanel implements MouseListener {
     // MouseListener Methods (Controller)
     // ==========================================================
 
-//    @Override
-//    public void mouseClicked(MouseEvent e) {
-//        if (item0Rectangle.contains(e.getPoint())) {
-//            /* respond to click of Item.ITEM_0 */
-//        } else if (item1Rectangle.contains(e.getPoint())) {
-//            /* respond to click of Item.ITEM_1 */
-//        } else if (item2Rectangle.contains(e.getPoint())) {
-//            /* respond to click of Item.ITEM_2 */
-//        } else if (item3Rectangle.contains(e.getPoint())) {
-//            /* respond to click of Item.ITEM_3 */
-//        } else if (boatRectangle.contains(e.getPoint())) {
-//            /* respond to click of boat */
-//        }
-//        repaint();
-//    }
-
     @Override
     public void mouseClicked(MouseEvent e) {
 
@@ -337,109 +288,70 @@ public class RiverGUI extends JPanel implements MouseListener {
             return;
         }
 
+        // mouse click for Driver/Farmer item
         if (itemRects[3].contains(e.getPoint())) {
-            System.out.println("Clicked ITEM_3");
+//            System.out.println("Clicked ITEM_3");
             if (engine.getItemLocation(Item.ITEM_3).isAtStart() && !engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                System.out.println("Loading ITEM_3 onto boat");
+//                System.out.println("Loading ITEM_3 onto boat");
                 engine.loadBoat(Item.ITEM_3);
             } else if (engine.getItemLocation(Item.ITEM_3).isOnBoat()){
-                System.out.println("Unloading ITEM_3 from boat");
+//                System.out.println("Unloading ITEM_3 from boat");
                 engine.unloadBoat(Item.ITEM_3);
             } else if (engine.getItemLocation(Item.ITEM_3).isAtFinish() && !engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                System.out.println("Loading ITEM_3 onto boat");
+//                System.out.println("Loading ITEM_3 onto boat");
                 engine.loadBoat(Item.ITEM_3);
             }
-        } else if (itemRects[2].contains(e.getPoint())) {
-            System.out.println("Clicked ITEM_2");
+        }
+        // mouse click for Wolf item
+        else if (itemRects[2].contains(e.getPoint())) {
+//            System.out.println("Clicked ITEM_2");
             if (engine.getItemLocation(Item.ITEM_2).isAtStart() && !engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
                 engine.loadBoat(Item.ITEM_2);
             } else if(engine.getItemLocation(Item.ITEM_2).isOnBoat()){
-                System.out.println("Unloading ITEM_2 from boat");
+//                System.out.println("Unloading ITEM_2 from boat");
                 engine.unloadBoat(Item.ITEM_2);
             } else if (engine.getItemLocation(Item.ITEM_2).isAtFinish() && !engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
-                System.out.println("Loading ITEM_2 onto boat");
+//                System.out.println("Loading ITEM_2 onto boat");
                 engine.loadBoat(Item.ITEM_2);
             }
-        } else if (itemRects[1].contains(e.getPoint())) {
+        }
+        // mouse click for Goose item
+        else if (itemRects[1].contains(e.getPoint())) {
             if (engine.getItemLocation(Item.ITEM_1).isAtStart() && !engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
                 engine.loadBoat(Item.ITEM_1);
             } else if(engine.getItemLocation(Item.ITEM_1).isOnBoat()){
-                System.out.println("Unloading ITEM_1 from boat");
+//                System.out.println("Unloading ITEM_1 from boat");
                 engine.unloadBoat(Item.ITEM_1);
             } else if (engine.getItemLocation(Item.ITEM_1).isAtFinish() && !engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
-                System.out.println("Loading ITEM_1 onto boat");
+//                System.out.println("Loading ITEM_1 onto boat");
                 engine.loadBoat(Item.ITEM_1);
             }
-        } else if (itemRects[0].contains(e.getPoint())) {
+        }
+        // mouse click for Beans item
+        else if (itemRects[0].contains(e.getPoint())) {
             if (engine.getItemLocation(Item.ITEM_0).isAtStart() && !engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
                 engine.loadBoat(Item.ITEM_0);
             } else if(engine.getItemLocation(Item.ITEM_0).isOnBoat()){
-                System.out.println("Unloading ITEM_0 from boat");
+//                System.out.println("Unloading ITEM_0 from boat");
                 engine.unloadBoat(Item.ITEM_0);
             } else if (engine.getItemLocation(Item.ITEM_0).isAtFinish() && !engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
-                System.out.println("Loading ITEM_0 onto boat");
+//                System.out.println("Loading ITEM_0 onto boat");
                 engine.loadBoat(Item.ITEM_0);
             }
         }
-
-        // TODO itemRects[0] was originally leftBoatPassengerRect
-        else if (itemRects[0].contains(e.getPoint())) {
-            if (engine.getBoatLocation().isAtStart()) {
-                if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_2);
-                } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_1);
-                } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_0);
-                }
-            }
-        } else if (boatRect.contains(e.getPoint())) {
-            System.out.println("Clicked boat");
+        // mouse click for boat item
+        else if (boatRect.contains(e.getPoint())) {
+//            System.out.println("Clicked boat");
             if (engine.getBoatLocation().isAtStart() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                System.out.println("Boat Moving");
+//                System.out.println("Boat Moving");
                 engine.rowBoat();
             }
             else if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                System.out.println("Boat Moving");
+//                System.out.println("Boat Moving");
                 engine.rowBoat();
-            }
-        } else if (itemRects[3].contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_3).isAtFinish()) {
-                engine.loadBoat(Item.ITEM_3);
-            }
-        } else if (itemRects[2].contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_2).isAtFinish()) {
-                engine.loadBoat(Item.ITEM_2);
-            }
-        } else if (itemRects[1].contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_1).isAtFinish()) {
-                engine.loadBoat(Item.ITEM_1);
-            }
-        } else if (itemRects[0].contains(e.getPoint())) {
-            if (engine.getItemLocation(Item.ITEM_0).isAtFinish()) {
-                engine.loadBoat(Item.ITEM_0);
-            }
-        } else if (itemRects[3].contains(e.getPoint())) {
-            if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                engine.unloadBoat(Item.ITEM_3);
             }
         }
-        // TODO itemRects[0] was originally rightBoatPassengerRect
-        else if (itemRects[0].contains(e.getPoint())) {
-            if (engine.getBoatLocation().isAtFinish()) {
-                if (engine.getItemLocation(Item.ITEM_2).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_2);
-                } else if (engine.getItemLocation(Item.ITEM_1).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_1);
-                } else if (engine.getItemLocation(Item.ITEM_0).isOnBoat()) {
-                    engine.unloadBoat(Item.ITEM_0);
-                }
-            }
-        } else if (boatRect.contains(e.getPoint())) {
-            if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
-                engine.rowBoat();
-            }
-        } else {
+        else {
             return;
         }
         repaint();
