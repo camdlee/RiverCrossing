@@ -6,9 +6,9 @@ import org.junit.Test;
 
 import java.awt.*;
 
-public class GameEngineTest {
+public class FarmerGameEngineTest {
 
-    private GameEngine engine;
+    private FarmerGameEngine engine;
     private final Item BEANS = Item.ITEM_0;
     private final Item GOOSE = Item.ITEM_1;
     private final Item WOLF = Item.ITEM_2;
@@ -16,7 +16,7 @@ public class GameEngineTest {
 
     @Before
     public void setUp() throws Exception {
-        engine = new GameEngine();
+        engine = new FarmerGameEngine();
     }
 
     @Test
@@ -63,7 +63,7 @@ public class GameEngineTest {
 
     @Test
     public void testMidTransport() {
-        GameEngine engine = new GameEngine();
+        FarmerGameEngine engine = new FarmerGameEngine();
         Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
 
         // load goose onto boat, move boat, unload goose off boat
@@ -81,7 +81,7 @@ public class GameEngineTest {
     @Test
     public void testWinningGame() {
 
-        GameEngine engine = new GameEngine();
+        FarmerGameEngine engine = new FarmerGameEngine();
 
         // transport the goose
         engine.loadBoat(GOOSE);
@@ -149,7 +149,7 @@ public class GameEngineTest {
     @Test
     public void testLosingGame() {
 
-        GameEngine engine = new GameEngine();
+        FarmerGameEngine engine = new FarmerGameEngine();
 
         // transport the goose
         engine.loadBoat(GOOSE);
@@ -174,7 +174,7 @@ public class GameEngineTest {
     @Test
     public void testError() {
 
-        GameEngine engine = new GameEngine();
+        FarmerGameEngine engine = new FarmerGameEngine();
 
         // transport the goose
         engine.loadBoat(GOOSE);

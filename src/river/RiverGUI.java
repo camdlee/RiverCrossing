@@ -69,7 +69,7 @@ public class RiverGUI extends JPanel implements MouseListener {
     // Private Fields
     // ==========================================================
 
-    private GameEngine engine; // Model
+    private FarmerGameEngine engine; // Model
     private boolean restart = false;
 
     // ==========================================================
@@ -78,7 +78,7 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     public RiverGUI() {
 
-        engine = new GameEngine();
+        engine = new FarmerGameEngine();
         addMouseListener(this);
     }
 

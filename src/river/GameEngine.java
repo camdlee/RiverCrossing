@@ -1,157 +1,118 @@
 package river;
 
-import java.awt.*;
-import java.util.HashMap;
-import java.util.Map;
+import java.awt.Color;
+import java.util.List;
 
-public class GameEngine {
-
-    private final Item BEANS = Item.ITEM_0;
-    private final Item GOOSE = Item.ITEM_1;
-    private final Item WOLF = Item.ITEM_2;
-    private final Item FARMER = Item.ITEM_3;
-    private Location boatLocation;
-    private final Map<Item, GameObject> gameObjects;
-
-    public GameEngine() {
-        gameObjects = new HashMap<>();
-        gameObjects.put(WOLF, new GameObject("Wolf", Location.START));
-        gameObjects.put(GOOSE, new GameObject("Goose", Location.START));
-        gameObjects.put(BEANS, new GameObject("Beans", Location.START));
-        gameObjects.put(FARMER, new GameObject("Farmer", Location.START));
-        boatLocation = Location.START;
-    }
+public interface GameEngine {
 
 
-    public String getItemLabel(Item id) {
-        return gameObjects.get(id).getLabel();
-    }
+    /**
+     * Returns the label of the specified item. This method may be used by a GUI
+     * (for example) to put the label string inside of a rectangle. A label is
+     * typically one or two characters long.
+     *
+     * @param item the item with the desired label
+     * @return the label of the specified item
+     */
+    String getItemLabel(Item item);
 
-    public Location getItemLocation(Item id) {
-        return gameObjects.get(id).getLocation();
-    }
+    /**
+     * Returns the color of the specified item. This method may be used by a GUI
+     * (for example) to color a rectangle that represents the item.
+     *
+     * @param item the item with the desired color
+     * @return the color of the specified item
+     */
+    Color getItemColor(Item item);
 
-    public Color getItemColor(Item id) {
-        return gameObjects.get(id).getColor();
-    }
+    /**
+     * Returns whether the specified item is a driver of the boat.
+     *
+     * @param item the item with the desired ability to drive
+     * @return whether the specified item is a driver of the boat
+     */
+    boolean getItemIsDriver(Item item);
 
-    public boolean getItemIsDriver(Item id) { return gameObjects.get(id).isDriver(); }
+    /**
+     * Returns the location of the specified item. The location may be START,
+     * FINISH, or BOAT.
+     *
+     * @param item the item with the desired location
+     * @return the location of the specified item
+     */
+    Location getItemLocation(Item item);
 
-    public Location getBoatLocation() {
-        return boatLocation;
-    }
+    /**
+     * Changes the location of the specified item to the specified location.
+     *
+     * @param item whose location will be changed
+     * @param location the new location of the specified item
+     */
+    void setItemLocation(Item item, Location location);
 
-    public void loadBoat(Item id) {
-        // whatever GameObject is selected on GUI
-        GameObject currentObject = gameObjects.get(id);
+    /**
+     * Returns the location of the boat.
+     *
+     * @return the location of the boat
+     */
+    Location getBoatLocation();
 
-//        case WOLF:
-//                if (gameObjects.get(WOLF).getLocation() == boatLocation && gameObjects.get(GOOSE).getLocation() != Location.BOAT
-//                        && gameObjects.get(BEANS).getLocation() != Location.BOAT) {
-//                    gameObjects.get(WOLF).setLocation(Location.BOAT);
-//                }
-//                break;
-        // break down of code:
-        // when we get to the current object
-        // first check the location, if the location of the current object matches the boat location == true
-        // also need to check other gameObject's location, as long as every other object EXCEPT the farmer is NOT on the boat
-        // then the current object can be moved to the boat
+    /**
+     * Loads the specified item onto the boat. Assuming that all the
+     * required conditions are met, this method will change the location
+     * of the specified item to BOAT. Typically, the following conditions
+     * must be met: (1) the item's location and the boat's location
+     * must be the same, and (2) there must be room on the boat for the
+     * item. If any condition is not met, this method does nothing.
+     *
+     * @param item the item to load onto the boat
+     */
+    void loadBoat(Item item);
 
-        // need a boolean statement to tell us is other objects are on the boat
-        boolean noOtherObjectOnBoat = false;
+    /**
+     * Unloads the specified item from the boat. If the item is on the boat
+     * (the item's location is BOAT), then the item's location is changed to
+     * the boat's location. If the item is not on the boat, then this method
+     * does nothing.
+     *
+     * @param item the item to be unloaded
+     */
+    void unloadBoat(Item item);
 
-        // Use counter to verify that other objects are not on boat
-        // based on size of map - we are excluding farmer and current object
-        int numObjectsNotOnBoat = 0;
+    /**
+     * Rows the boat to the other shore. This method will only change the
+     * location of the boat if the boat has a passenger that can drive the boat.
+     */
+    void rowBoat();
 
-        // Code below checks to see what the current object's location is
-        // if it is at the same location as the boat
-        if (currentObject.getLocation() == boatLocation) {
-//            System.out.println("Current Object: " + currentObject.getLabel());
-//            System.out.println("Current Location: " + currentObject.getLocation());
-            //check where the locations of the other objects
-            for (GameObject otherObject : gameObjects.values()) {
-//                System.out.println("Checking other object: " + otherObject.getLabel());
-//                System.out.println("Current Location: " + otherObject.getLocation());
-                // exception for farmer, because the boat needs the farmer to be on
-                if (!otherObject.isDriver() && otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
-                    numObjectsNotOnBoat++;
-                }
-            }
-        }
+    /**
+     * True when the location of all the game items is FINISH.
+     *
+     * @return true if all game items of a location of FINISH, false otherwise
+     */
+    boolean gameIsWon();
 
-        // if it is true that no other object is on the
-        if (numObjectsNotOnBoat >= (gameObjects.size()-2)) {
-            currentObject.setLocation(Location.BOAT);
-        } else if(currentObject.isDriver()) {
-            currentObject.setLocation(Location.BOAT);
-        }
-    }
+    /**
+     * True when one or more implementation-specific conditions are met.
+     * The conditions have to do with which items are on which side of the
+     * river. If an item is in the boat, it is typically still considered
+     * to be on the same side of the river as the boat.
+     *
+     * @return true when one or more game-specific conditions are met, false
+     * otherwise
+     */
+    boolean gameIsLost();
 
+    /**
+     * Resets the game.
+     */
+    void resetGame();
 
 
-    public void transport(Item id){
-
-        GameObject currentObject = gameObjects.get(id);
-
-        if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.START){
-            boatLocation = Location.FINISH;
-        } else if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.FINISH){
-            boatLocation = Location.START;
-        }
-
-    }
-
-    public void unloadBoat(Item id) {
-
-        GameObject currentObject = gameObjects.get(id);
-
-        // if statement to change the current location of the object from the boat to wherever the boat is: e.g. START or FINISH
-        if(currentObject.getLocation() == Location.BOAT){
-            currentObject.setLocation(boatLocation);
-        }
-
-    }
-
-    public void rowBoat() {
-        assert (boatLocation != Location.BOAT);
-        if (boatLocation == Location.START) {
-            boatLocation = Location.FINISH;
-        } else {
-            boatLocation = Location.START;
-        }
-    }
-
-    public boolean gameIsWon() {
-        return gameObjects.get(WOLF).getLocation() == Location.FINISH && gameObjects.get(GOOSE).getLocation() == Location.FINISH
-                && gameObjects.get(BEANS).getLocation() == Location.FINISH && gameObjects.get(FARMER).getLocation() == Location.FINISH;
-    }
-
-    public boolean gameIsLost() {
-        if (gameObjects.get(GOOSE).getLocation() == Location.BOAT) {
-            return false;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(FARMER).getLocation()) {
-            return false;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == boatLocation) {
-            return false;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(WOLF).getLocation()) {
-            return true;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(BEANS).getLocation()) {
-            return true;
-        }
-        return false;
-    }
-
-    public void resetGame() {
-        gameObjects.get(WOLF).setLocation(Location.START);
-        gameObjects.get(GOOSE).setLocation(Location.START);
-        gameObjects.get(BEANS).setLocation(Location.START);
-        gameObjects.get(FARMER).setLocation(Location.START);
-        boatLocation = Location.START;
-    }
-
+    /**
+     * A sorted-by-ordinal list of participating items,
+     * to support games with different item counts.
+     * @return the ordered-by-ordinal list of game items
+     */
+    List<Item> getItems();
 }
