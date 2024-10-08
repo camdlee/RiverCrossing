@@ -13,7 +13,9 @@ public class GameObject {
     public GameObject(String label, Location location) {
         this.label = label;
         this.location = location;
-        this.isDriver = label.equalsIgnoreCase("farmer");
+        if(label.equalsIgnoreCase("farmer")){
+            this.isDriver = true;
+        }
         if(label.equalsIgnoreCase("farmer")) {
             this.color = Color.MAGENTA;
         }else {
@@ -36,4 +38,8 @@ public class GameObject {
     public Color getColor() {
         return color;
         }
+
+    public boolean isDriver() {
+        return isDriver;
+    }
 }
