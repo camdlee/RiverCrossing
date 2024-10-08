@@ -5,6 +5,8 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FarmerGameEngineTest {
 
@@ -243,5 +245,16 @@ public class FarmerGameEngineTest {
         Assert.assertEquals(midLoc, engine.getItemLocation(GOOSE));
         Assert.assertEquals(bottomLoc, engine.getItemLocation(BEANS));
         Assert.assertEquals(playerLoc, engine.getItemLocation(FARMER));
+    }
+
+    @Test
+    public void testGetItems(){
+        List<Item> itemListCopy = new ArrayList<Item>(4);
+        itemListCopy.add(BEANS);
+        itemListCopy.add(GOOSE);
+        itemListCopy.add(WOLF);
+        itemListCopy.add(FARMER);
+
+        Assert.assertEquals(itemListCopy, engine.getItems() );
     }
 }

@@ -1,10 +1,12 @@
 package river;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-public class FarmerGameEngine {
+public class FarmerGameEngine extends AbstractGameEngine {
 
     private final Item BEANS = Item.ITEM_0;
     private final Item GOOSE = Item.ITEM_1;
@@ -12,6 +14,7 @@ public class FarmerGameEngine {
     private final Item FARMER = Item.ITEM_3;
     private Location boatLocation;
     private final Map<Item, GameObject> gameObjects;
+    private final List<Item> itemList;
 
     public FarmerGameEngine() {
         gameObjects = new HashMap<>();
@@ -20,28 +23,34 @@ public class FarmerGameEngine {
         gameObjects.put(BEANS, new GameObject("B", Location.START));
         gameObjects.put(FARMER, new GameObject("F", Location.START));
         boatLocation = Location.START;
+
+        itemList = new ArrayList<>(Item.values().length);
+        itemList.add(BEANS);
+        itemList.add(GOOSE);
+        itemList.add(WOLF);
+        itemList.add(FARMER);
     }
 
-
+    @Override
     public String getItemLabel(Item id) {
         return gameObjects.get(id).getLabel();
     }
-
+    @Override
     public Location getItemLocation(Item id) {
         return gameObjects.get(id).getLocation();
     }
-
+    @Override
     public Color getItemColor(Item id) {
         return gameObjects.get(id).getColor();
     }
-
+    @Override
     public boolean getItemIsDriver(Item id) { return gameObjects.get(id).isDriver(); }
-
+    @Override
     public Location getBoatLocation() { return boatLocation; }
-
+    @Override
     public void setItemLocation(Item id, Location loc) { gameObjects.get(id).setLocation(loc); }
 
-
+    @Override
     public void loadBoat(Item id) {
         // whatever GameObject is selected on GUI
         GameObject currentObject = gameObjects.get(id);
@@ -72,8 +81,6 @@ public class FarmerGameEngine {
         }
     }
 
-
-
     public void transport(Item id){
 
         GameObject currentObject = gameObjects.get(id);
@@ -85,7 +92,7 @@ public class FarmerGameEngine {
         }
 
     }
-
+    @Override
     public void unloadBoat(Item id) {
 
         GameObject currentObject = gameObjects.get(id);
@@ -96,7 +103,7 @@ public class FarmerGameEngine {
         }
 
     }
-
+    @Override
     public void rowBoat() {
         assert (boatLocation != Location.BOAT);
         if(gameObjects.get(FARMER).getLocation().isOnBoat()){
@@ -107,12 +114,12 @@ public class FarmerGameEngine {
             }
         }
     }
-
+    @Override
     public boolean gameIsWon() {
         return gameObjects.get(WOLF).getLocation().isAtFinish() && gameObjects.get(GOOSE).getLocation().isAtFinish()
                 && gameObjects.get(BEANS).getLocation().isAtFinish() && gameObjects.get(FARMER).getLocation().isAtFinish();
     }
-
+    @Override
     public boolean gameIsLost() {
         if (gameObjects.get(GOOSE).getLocation().isOnBoat()) {
             return false;
@@ -132,12 +139,18 @@ public class FarmerGameEngine {
         return false;
     }
 
+    @Override
     public void resetGame() {
         gameObjects.get(WOLF).setLocation(Location.START);
         gameObjects.get(GOOSE).setLocation(Location.START);
         gameObjects.get(BEANS).setLocation(Location.START);
         gameObjects.get(FARMER).setLocation(Location.START);
         boatLocation = Location.START;
+    }
+
+    @Override
+    public List<Item> getItems() {
+        return itemList;
     }
 
 }
