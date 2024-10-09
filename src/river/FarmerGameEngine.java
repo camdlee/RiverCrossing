@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class FarmerGameEngine extends AbstractGameEngine {
+public class FarmerGameEngine extends AbstractGameEngine{
 
     private final Item BEANS = Item.ITEM_0;
     private final Item GOOSE = Item.ITEM_1;
@@ -17,14 +17,21 @@ public class FarmerGameEngine extends AbstractGameEngine {
     private final List<Item> itemList;
 
     public FarmerGameEngine() {
+        boatLocation = Location.START;
         gameObjects = new HashMap<>();
+        itemList = new ArrayList<>(Item.values().length);
+
+//        for(Item item : Item.values()){
+//            itemList.add(item);
+//            String label = item.toString().charAt(0) + "";
+//            System.out.println(label);
+//            gameObjects.put(item, new GameObject(label, Location.START));
+//        }
         gameObjects.put(WOLF, new GameObject("W", Location.START));
         gameObjects.put(GOOSE, new GameObject("G", Location.START));
         gameObjects.put(BEANS, new GameObject("B", Location.START));
         gameObjects.put(FARMER, new GameObject("F", Location.START));
-        boatLocation = Location.START;
 
-        itemList = new ArrayList<>(Item.values().length);
         itemList.add(BEANS);
         itemList.add(GOOSE);
         itemList.add(WOLF);
@@ -118,8 +125,15 @@ public class FarmerGameEngine extends AbstractGameEngine {
     }
     @Override
     public boolean gameIsWon() {
-        return gameObjects.get(WOLF).getLocation().isAtFinish() && gameObjects.get(GOOSE).getLocation().isAtFinish()
-                && gameObjects.get(BEANS).getLocation().isAtFinish() && gameObjects.get(FARMER).getLocation().isAtFinish();
+
+        for (GameObject gameObject : gameObjects.values()) {
+            if(!gameObject.getLocation().isAtFinish()){
+                return false;
+            }
+        }
+        return true;
+//        return gameObjects.get(WOLF).getLocation().isAtFinish() && gameObjects.get(GOOSE).getLocation().isAtFinish()
+//                && gameObjects.get(BEANS).getLocation().isAtFinish() && gameObjects.get(FARMER).getLocation().isAtFinish();
     }
     @Override
     public boolean gameIsLost() {
