@@ -21,7 +21,6 @@ public class RiverGUI extends JPanel implements MouseListener {
     // Fields (hotspots)
     // ==========================================================
 
-    // TODO: goal is to get rid of most of these hardcoded lines. For offset, we'd just want 4 or 5 references at most
     private final int startBaseX = 20;
     private final int startBaseY = 275;
 
@@ -46,22 +45,6 @@ public class RiverGUI extends JPanel implements MouseListener {
     private Rectangle item1Rect;
     private Rectangle item0Rect;
     private Rectangle boatRect;
-
-//    private final Rectangle leftFarmerRect = new Rectangle(80, 215, 50, 50);
-//    private final Rectangle leftWolfRect = new Rectangle(20, 215, 50, 50);
-//    private final Rectangle leftGooseRect = new Rectangle(20, 275, 50, 50);
-//    private final Rectangle leftBeansRect = new Rectangle(80, 275, 50, 50);
-//    private final Rectangle leftBoatRect = new Rectangle(140, 275, 110, 50);
-//    private final Rectangle leftBoatDriverRect = new Rectangle(140, 215, 50, 50);
-//    private final Rectangle leftBoatPassengerRect = new Rectangle(200, 215, 50, 50);
-//
-//    private final Rectangle rightFarmerRect = new Rectangle(730, 215, 50, 50);
-//    private final Rectangle rightWolfRect = new Rectangle(670, 215, 50, 50);
-//    private final Rectangle rightGooseRect = new Rectangle(670, 275, 50, 50);
-//    private final Rectangle rightBeansRect = new Rectangle(730, 275, 50, 50);
-//    private final Rectangle rightBoatRect = new Rectangle(550, 275, 110, 50);
-//    private final Rectangle rightBoatDriverRect = new Rectangle(550, 215, 50, 50);
-//    private final Rectangle rightBoatPassengerRect = new Rectangle(610, 215, 50, 50);
 
     private final Rectangle restartButtonRect = new Rectangle(350, 120, 100, 30);
 
@@ -121,6 +104,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         }
     }
 
+    // TODO: Implement with 2 seater, not 4 seater offset
     // function to calculate the coordinates of each item rectangle and store them in itemRects[] array
     public void refreshItemRectangles(){
         // looping through the items
@@ -130,8 +114,7 @@ public class RiverGUI extends JPanel implements MouseListener {
             itemRects[index] = new Rectangle(startBaseX + dx[index], startBaseY + dy[index], 50, 50);
             // this means that itemRects[0] corresponds with the rectangle for ITEM_0
 
-            // if rectangle is at the start, don't need to edit the coordinates
-            // if the rectangle is at the finish, need to
+            // Set location rectangle to the finish if the Item is located at the finish
             if(engine.getItemLocation(item).isAtFinish()){
                 itemRects[index].setLocation(finishBaseX + dx[index], startBaseY + dy[index]);
             }

@@ -31,6 +31,8 @@ public class FarmerGameEngine extends AbstractGameEngine {
         itemList.add(FARMER);
     }
 
+    // only two methods
+
     @Override
     public String getItemLabel(Item id) {
         return gameObjects.get(id).getLabel();

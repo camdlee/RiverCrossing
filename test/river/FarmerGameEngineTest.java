@@ -41,6 +41,7 @@ public class FarmerGameEngineTest {
         Assert.assertEquals(Color.CYAN, engine.getItemColor(BEANS));
 
     }
+
     @Test
     public void testGetItemIsDriver(){
         Assert.assertTrue(engine.getItemIsDriver(FARMER));
