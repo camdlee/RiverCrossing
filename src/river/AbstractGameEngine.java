@@ -8,22 +8,14 @@ import java.util.Map;
 
 public abstract class AbstractGameEngine implements GameEngine{
 
-    private Location boatLocation;
-    private final Map<Item, GameObject> gameObjects;
-    private final List<Item> itemList;
+    protected Location boatLocation;
+    protected Map<Item, GameObject> gameObjects;
+    protected List<Item> itemList;
 
 
     public AbstractGameEngine(){
         boatLocation = Location.START;
-        gameObjects = new HashMap<>();
-        itemList = new ArrayList<>(Item.values().length);
 
-        for(Item item : Item.values()){
-            itemList.add(item);
-
-            String label = item.toString().charAt(0) + "";
-            gameObjects.put(item, new GameObject(label, Location.START));
-        }
     }
 
     @Override

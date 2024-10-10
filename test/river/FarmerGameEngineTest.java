@@ -68,7 +68,8 @@ public class FarmerGameEngineTest {
     @Test
     public void testGetBoatLocation(){
         Assert.assertEquals(Location.START, engine.getBoatLocation());
-
+        engine.loadBoat(GOOSE);
+        engine.loadBoat(FARMER);
         engine.rowBoat();
         Assert.assertEquals(Location.FINISH, engine.getBoatLocation());
     }
@@ -104,19 +105,21 @@ public class FarmerGameEngineTest {
 
         //No other items can get onto boat EXCEPT farmer
         engine.loadBoat(BEANS);
-        Assert.assertNotSame(engine.getItemLocation(BEANS), Location.BOAT);
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.BOAT);
+        engine.unloadBoat(BEANS);
 
         engine.loadBoat(GOOSE);
-        Assert.assertNotSame(engine.getItemLocation(GOOSE), Location.BOAT);
+        Assert.assertEquals(engine.getItemLocation(GOOSE), Location.BOAT);
+        engine.unloadBoat(GOOSE);
 
         engine.loadBoat(FARMER);
-        Assert.assertSame(engine.getItemLocation(FARMER), Location.BOAT);
+        Assert.assertEquals(engine.getItemLocation(FARMER), Location.BOAT);
     }
 
 
     @Test
     public void testMidTransport() {
-        FarmerGameEngine engine = new FarmerGameEngine();
+
         Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
 
         // load goose onto boat, move boat, unload goose off boat
@@ -133,8 +136,6 @@ public class FarmerGameEngineTest {
 
     @Test
     public void testWinningGame() {
-
-        FarmerGameEngine engine = new FarmerGameEngine();
 
         // transport the goose
         engine.loadBoat(GOOSE);
@@ -196,11 +197,9 @@ public class FarmerGameEngineTest {
 
     @Test
     public void testLosingGame() {
-
-        FarmerGameEngine engine = new FarmerGameEngine();
-
         // transport the goose
         engine.loadBoat(GOOSE);
+        engine.loadBoat(FARMER);
         engine.rowBoat();
         engine.unloadBoat(GOOSE);
         Assert.assertFalse(engine.gameIsLost());
@@ -213,10 +212,7 @@ public class FarmerGameEngineTest {
         engine.loadBoat(WOLF);
         engine.rowBoat();
         engine.unloadBoat(WOLF);
-
-        engine.rowBoat();
         Assert.assertTrue(engine.gameIsLost());
-
     }
 
     @Test
