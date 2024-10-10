@@ -67,7 +67,7 @@ public abstract class AbstractGameEngine implements GameEngine{
     public void unloadBoat(Item item) {
         GameObject currentObject = gameObjects.get(item);
 
-        if(currentObject.getLocation() == Location.BOAT){
+        if(currentObject.getLocation().isOnBoat()){
             currentObject.setLocation(boatLocation);
             numObjectsOnBoat--;
         }
