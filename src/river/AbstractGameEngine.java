@@ -109,6 +109,7 @@ public abstract class AbstractGameEngine implements GameEngine{
             currentObject.setLocation(Location.START);
         }
         boatLocation = Location.START;
+        numObjectsOnBoat = 0;
     }
 
 }

@@ -37,8 +37,8 @@ public class RiverGUI extends JPanel implements MouseListener {
 //    private final int boatXCoordDifference = 410;
 
     //
-    int[] dx = { 0, 60, 0, 60 };
-    int[] dy = { 0, 0, -60, -60 };
+    int[] dx = { 0, 60, 0, 60, 0, 60 };
+    int[] dy = { 0, 0, -60, -60, -120, -120 };
 
     private Rectangle boatRect;
 
@@ -46,13 +46,15 @@ public class RiverGUI extends JPanel implements MouseListener {
     private Map<Item, Rectangle> itemRectMap = new HashMap<Item, Rectangle>();
 
 
-    private final Rectangle restartButtonRect = new Rectangle(350, 120, 100, 30);
+    private final Rectangle farmerGameButtonRect = new Rectangle(275, 120, 100, 30);
+    private final Rectangle monsterGameButtonRect = new Rectangle(425, 120, 100, 30);
 
     // ==========================================================
     // Private Fields
     // ==========================================================
 
-    private FarmerGameEngine engine; // Model
+    private AbstractGameEngine currentGameEngine;
+//    private FarmerGameEngine engine; // Model
     private boolean restart = false;
 
     // ==========================================================
@@ -61,13 +63,13 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     public RiverGUI() {
 
-        engine = new FarmerGameEngine();
+        currentGameEngine = new FarmerGameEngine();
         addMouseListener(this);
-
-        for(Item item : engine.getItems()){
+        for(Item item : currentGameEngine.getItems()){
             int index = item.ordinal();
             itemRectMap.put(item, new Rectangle(startBaseX + dx[index], startBaseY + dy[index], 50, 50));
         }
+
     }
 
     // ==========================================================
@@ -76,6 +78,7 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     @Override
     public void paintComponent(Graphics g) {
+
         // calculates locations for all items and boat
         refreshItemRectangles(); // based on model
         refreshBoatRectangle(); // based on model
@@ -84,7 +87,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         g.setColor(Color.GRAY);
         g.fillRect(0, 0, this.getWidth(), this.getHeight());
 
-        for(Item item : engine.getItems()){
+        for(Item item : currentGameEngine.getItems()){
             paintItem(g, item);
         }
         paintBoat(g);
@@ -93,37 +96,42 @@ public class RiverGUI extends JPanel implements MouseListener {
         // initialize the string message that will be displayed if won or lost
         String message = "";
         // triggers if game is won or lost
-        if (engine.gameIsLost()) {
+        if (currentGameEngine.gameIsLost()) {
             message = "You Lost!";
             restart = true;
         }
-        if (engine.gameIsWon()) {
+        if (currentGameEngine.gameIsWon()) {
             message = "You Won!";
             restart = true;
         }
-        paintMessage(message, g);
         if (restart) {
-            paintRestartButton(g);
+            message += "\n Choose a new game.";
+            paintFarmerGameButton(g);
+            paintMonsterGameButton(g);
         }
+        paintMessage(message, g);
     }
 
-    // TODO: Implement with 2 seater, not 4 seater offset
     public void refreshItemRectangles(){
 
-        for(Item item : engine.getItems()){
+        for(Item item : currentGameEngine.getItems()){
 
             int index = item.ordinal();
             itemRectMap.get(item).setLocation(startBaseX + dx[index], startBaseY + dy[index]);
 
-            if(engine.getItemLocation(item).isAtFinish()){
+            if(currentGameEngine.getItemLocation(item).isAtFinish()){
                 itemRectMap.get(item).setLocation(finishBaseX + dx[index], startBaseY + dy[index]);
             }
 
-            if(engine.getItemLocation(item).isOnBoat()){
-                if(engine.getBoatLocation().isAtStart()) {
-                    itemRectMap.get(item).setLocation(startBoatX + dx[index], startBoatY - 60 + dy[index]);
+            //TODO - Revise 2 seater implementation
+            if(currentGameEngine.getItemLocation(item).isOnBoat()){
+
+                int boatOffsetX = (currentGameEngine.numObjectsOnBoat-1) * 60;
+                int boatOffsetY = -60;
+                if(currentGameEngine.getBoatLocation().isAtStart()) {
+                    itemRectMap.get(item).setLocation(startBoatX + boatOffsetX, startBoatY + boatOffsetY);
                 } else {
-                    itemRectMap.get(item).setLocation(finishBoatX + dx[index], startBoatY - 60 + dy[index]);
+                    itemRectMap.get(item).setLocation(finishBoatX + boatOffsetX, startBoatY + boatOffsetY);
                 }
             }
         }
@@ -131,11 +139,11 @@ public class RiverGUI extends JPanel implements MouseListener {
 
     // function to calculate the coordinates of boat rectangle
     public void refreshBoatRectangle(){
-        // access boat location from engine
-        if(engine.getBoatLocation().isAtStart()){
+        // access boat location from currentGameEngine
+        if(currentGameEngine.getBoatLocation().isAtStart()){
             boatRect = new Rectangle(startBoatX, startBoatY, 110, 50);
         }
-        else if (engine.getBoatLocation().isAtFinish()){
+        else if (currentGameEngine.getBoatLocation().isAtFinish()){
             boatRect = new Rectangle(finishBoatX, startBoatY, 110, 50);
         }
     }
@@ -144,8 +152,8 @@ public class RiverGUI extends JPanel implements MouseListener {
     public void paintItem(Graphics g, Item i){
         // need to access the coordinates from the list itemRects[]
         Rectangle currentRect = itemRectMap.get(i);
-        Color currentColor = engine.getItemColor(i);
-        String currentLabel = engine.getItemLabel(i);
+        Color currentColor = currentGameEngine.getItemColor(i);
+        String currentLabel = currentGameEngine.getItemLabel(i);
 
         paintRectangle(g, currentColor, currentLabel, currentRect);
     }
@@ -166,7 +174,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         // Driver does not need string label, color is different
         // Conditional checks if the current item is not
         // TODO: refactor to not use label - should depend on isDriver()
-        if(!label.equalsIgnoreCase(engine.getItemLabel(Item.ITEM_3))){
+        if(!label.equalsIgnoreCase(currentGameEngine.getItemLabel(Item.ITEM_3))){
             // adding string character to inside of rectangle
             g.setColor(Color.BLACK);
             String labelFirstChar = String.valueOf(label.charAt(0));
@@ -201,13 +209,22 @@ public class RiverGUI extends JPanel implements MouseListener {
         g.drawString(message, strXCoord, strYCoord);
     }
 
-    public void paintRestartButton(Graphics g) {
+    public void paintFarmerGameButton(Graphics g) {
         g.setColor(Color.BLACK);
-        paintBorder(restartButtonRect, 3, g);
+        paintBorder(farmerGameButtonRect, 3, g);
         g.setColor(Color.PINK);
-        paintRectangle(restartButtonRect, g);
-        paintStringInRectangle("Restart", restartButtonRect.x, restartButtonRect.y, restartButtonRect.width,
-                restartButtonRect.height, g);
+        paintRectangle(farmerGameButtonRect, g);
+        paintStringInRectangle("Farmer", farmerGameButtonRect.x, farmerGameButtonRect.y, farmerGameButtonRect.width,
+                farmerGameButtonRect.height, g);
+    }
+
+    public void paintMonsterGameButton(Graphics g) {
+        g.setColor(Color.BLACK);
+        paintBorder(monsterGameButtonRect, 3, g);
+        g.setColor(Color.PINK);
+        paintRectangle(monsterGameButtonRect, g);
+        paintStringInRectangle("Monster", monsterGameButtonRect.x, monsterGameButtonRect.y, monsterGameButtonRect.width,
+                monsterGameButtonRect.height, g);
     }
 
     public void paintBorder(Rectangle r, int thickness, Graphics g) {
@@ -257,25 +274,32 @@ public class RiverGUI extends JPanel implements MouseListener {
     public void mouseClicked(MouseEvent e) {
 
         if (restart) {
-            if (this.restartButtonRect.contains(e.getPoint())) {
-                engine.resetGame();
+            if (this.farmerGameButtonRect.contains(e.getPoint())) {
+                currentGameEngine.resetGame();
                 restart = false;
+                initializeItemRectMap();
+                repaint();
+            }
+            if(this.monsterGameButtonRect.contains(e.getPoint())){
+                currentGameEngine = new MonsterGameEngine();
+                restart = false;
+                initializeItemRectMap();
                 repaint();
             }
             return;
         }
 
-        for(Item item : engine.getItems()){
+        for(Item item : currentGameEngine.getItems()){
             Rectangle itemRect = itemRectMap.get(item);
             if(itemRect.contains(e.getPoint())){
-                if(engine.getItemLocation(item).isAtStart() && !engine.getItemLocation(item).isOnBoat()){
-                    engine.loadBoat(item);
+                if(currentGameEngine.getItemLocation(item).isAtStart() && !currentGameEngine.getItemLocation(item).isOnBoat()){
+                    currentGameEngine.loadBoat(item);
                 }
-                else if (engine.getItemLocation(item).isOnBoat()){
-                    engine.unloadBoat(item);
+                else if (currentGameEngine.getItemLocation(item).isOnBoat()){
+                    currentGameEngine.unloadBoat(item);
                 }
-                else if (engine.getItemLocation(item).isAtFinish() && !engine.getItemLocation(item).isOnBoat()){
-                    engine.loadBoat(item);
+                else if (currentGameEngine.getItemLocation(item).isAtFinish() && !currentGameEngine.getItemLocation(item).isOnBoat()){
+                    currentGameEngine.loadBoat(item);
                 }
                 repaint();
                 return;
@@ -284,17 +308,17 @@ public class RiverGUI extends JPanel implements MouseListener {
         if (boatRect.contains(e.getPoint())) {
 
             boolean driverOnBoat = false;
-            for(Item item : engine.getItems()){
-                if(engine.getItemLocation(item).isOnBoat() && engine.getItemIsDriver(item)){
+            for(Item item : currentGameEngine.getItems()){
+                if(currentGameEngine.getItemLocation(item).isOnBoat() && currentGameEngine.getItemIsDriver(item)){
                     driverOnBoat = true;
                 }
             }
 
-            if (engine.getBoatLocation().isAtStart() && driverOnBoat) {
-                engine.rowBoat();
+            if (currentGameEngine.getBoatLocation().isAtStart() && driverOnBoat) {
+                currentGameEngine.rowBoat();
             }
-            else if (engine.getBoatLocation().isAtFinish() && driverOnBoat) {
-                engine.rowBoat();
+            else if (currentGameEngine.getBoatLocation().isAtFinish() && driverOnBoat) {
+                currentGameEngine.rowBoat();
             }
         }
         else {
@@ -303,6 +327,14 @@ public class RiverGUI extends JPanel implements MouseListener {
         repaint();
     }
 
+
+    private void initializeItemRectMap() {
+        itemRectMap.clear();
+        for(Item item : currentGameEngine.getItems()){
+            int index = item.ordinal();
+            itemRectMap.put(item, new Rectangle(startBaseX + dx[index], startBaseY + dy[index], 50, 50));
+        }
+    }
     // ----------------------------------------------------------
     // None of these methods will be used
     // ----------------------------------------------------------

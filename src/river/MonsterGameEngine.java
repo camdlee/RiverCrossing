@@ -30,6 +30,10 @@ public class MonsterGameEngine extends AbstractGameEngine{
         itemList.add(MUNCHKIN2);
         itemList.add(MONSTER3);
         itemList.add(MUNCHKIN3);
+
+        for(Item item : itemList){
+            gameObjects.get(item).setDriver();
+        }
     }
 
     //TODO - mechanics on how to lose is different than FarmerGameEngine

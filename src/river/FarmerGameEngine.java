@@ -25,6 +25,8 @@ public class FarmerGameEngine extends AbstractGameEngine {
         itemList.add(GOOSE);
         itemList.add(WOLF);
         itemList.add(FARMER);
+
+        gameObjects.get(FARMER).setDriver();
     }
 
     public void transport(Item id){
