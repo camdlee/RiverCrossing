@@ -27,7 +27,6 @@ public class FarmerGameEngine extends AbstractGameEngine {
         itemList.add(FARMER);
     }
 
-
     public void transport(Item id){
         GameObject currentObject = gameObjects.get(id);
         if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.START){
