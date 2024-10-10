@@ -15,7 +15,7 @@ public class FarmerGameEngine extends AbstractGameEngine {
     public FarmerGameEngine() {
         super();
         gameObjects = new HashMap<>();
-        itemList = new ArrayList<>(Item.values().length);
+        itemList = new ArrayList<>(Item.values().length - 2);
         gameObjects.put(WOLF, new GameObject("W", Location.START));
         gameObjects.put(GOOSE, new GameObject("G", Location.START));
         gameObjects.put(BEANS, new GameObject("B", Location.START));

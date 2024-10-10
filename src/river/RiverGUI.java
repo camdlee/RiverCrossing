@@ -32,9 +32,9 @@ public class RiverGUI extends JPanel implements MouseListener {
     private final int finishBoatX = 550;
     private final int finishBaseX = 670;
 
-    // Coordinate difference between start and finish locations of items
-    private final int itemXCoordDifference = 650;
-    private final int boatXCoordDifference = 410;
+//    // Coordinate difference between start and finish locations of items
+//    private final int itemXCoordDifference = 650;
+//    private final int boatXCoordDifference = 410;
 
     //
     int[] dx = { 0, 60, 0, 60 };
@@ -84,7 +84,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         g.setColor(Color.GRAY);
         g.fillRect(0, 0, this.getWidth(), this.getHeight());
 
-        for(Item item : Item.values()){
+        for(Item item : engine.getItems()){
             paintItem(g, item);
         }
         paintBoat(g);
@@ -110,7 +110,7 @@ public class RiverGUI extends JPanel implements MouseListener {
     // TODO: Implement with 2 seater, not 4 seater offset
     public void refreshItemRectangles(){
 
-        for(Item item : Item.values()){
+        for(Item item : engine.getItems()){
 
             int index = item.ordinal();
             itemRectMap.get(item).setLocation(startBaseX + dx[index], startBaseY + dy[index]);
@@ -136,7 +136,7 @@ public class RiverGUI extends JPanel implements MouseListener {
             boatRect = new Rectangle(startBoatX, startBoatY, 110, 50);
         }
         else if (engine.getBoatLocation().isAtFinish()){
-            boatRect = new Rectangle(startBoatX + boatXCoordDifference, startBoatY, 110, 50);
+            boatRect = new Rectangle(finishBoatX, startBoatY, 110, 50);
         }
     }
 
@@ -265,7 +265,7 @@ public class RiverGUI extends JPanel implements MouseListener {
             return;
         }
 
-        for(Item item : Item.values()){
+        for(Item item : engine.getItems()){
             Rectangle itemRect = itemRectMap.get(item);
             if(itemRect.contains(e.getPoint())){
                 if(engine.getItemLocation(item).isAtStart() && !engine.getItemLocation(item).isOnBoat()){
@@ -284,7 +284,7 @@ public class RiverGUI extends JPanel implements MouseListener {
         if (boatRect.contains(e.getPoint())) {
 
             boolean driverOnBoat = false;
-            for(Item item : Item.values()){
+            for(Item item : engine.getItems()){
                 if(engine.getItemLocation(item).isOnBoat() && engine.getItemIsDriver(item)){
                     driverOnBoat = true;
                 }
