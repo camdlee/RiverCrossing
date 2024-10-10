@@ -32,6 +32,7 @@ public class MonsterGameEngine extends AbstractGameEngine{
         itemList.add(MUNCHKIN3);
     }
 
+    //TODO - mechanics on how to lose is different than FarmerGameEngine
     @Override
     public boolean gameIsLost() {
 
@@ -51,15 +52,6 @@ public class MonsterGameEngine extends AbstractGameEngine{
             return true;
         }
         return false;
-    }
-
-    @Override
-    public void resetGame() {
-        gameObjects.get(MONSTER2).setLocation(Location.START);
-        gameObjects.get(MUNCHKIN1).setLocation(Location.START);
-        gameObjects.get(MONSTER1).setLocation(Location.START);
-        gameObjects.get(MUNCHKIN2).setLocation(Location.START);
-        boatLocation = Location.START;
     }
 
     @Override

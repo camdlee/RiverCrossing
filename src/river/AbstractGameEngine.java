@@ -11,11 +11,11 @@ public abstract class AbstractGameEngine implements GameEngine{
     protected Location boatLocation;
     protected Map<Item, GameObject> gameObjects;
     protected List<Item> itemList;
+    protected int numObjectsOnBoat = 0;
 
 
     public AbstractGameEngine(){
         boatLocation = Location.START;
-
     }
 
     @Override
@@ -51,29 +51,15 @@ public abstract class AbstractGameEngine implements GameEngine{
 
     @Override
     public void loadBoat(Item item) {
-        // whatever GameObject is selected on GUI
+
         GameObject currentObject = gameObjects.get(item);
 
-        // Use counter to verify that other objects are not on boat
-        // based on size of map - we are excluding farmer and current object
-        int numObjectsNotOnBoat = 0;
-
-        // Code below checks to see what the current object's location is
-        // if it is at the same location as the boat
         if (currentObject.getLocation() == boatLocation) {
 
-            //check where the locations of the other objects
-            for (GameObject otherObject : gameObjects.values()) {
-
-                if (otherObject != currentObject && otherObject.getLocation() != Location.BOAT){
-                    numObjectsNotOnBoat++;
-                }
+            if(numObjectsOnBoat < 2){
+                currentObject.setLocation(Location.BOAT);
+                numObjectsOnBoat++;
             }
-        }
-
-        // if it is true that no other object is on the
-        if (numObjectsNotOnBoat >= 2) {
-            currentObject.setLocation(Location.BOAT);
         }
     }
 
@@ -81,9 +67,9 @@ public abstract class AbstractGameEngine implements GameEngine{
     public void unloadBoat(Item item) {
         GameObject currentObject = gameObjects.get(item);
 
-        // if statement to change the current location of the object from the boat to wherever the boat is: e.g. START or FINISH
         if(currentObject.getLocation() == Location.BOAT){
             currentObject.setLocation(boatLocation);
+            numObjectsOnBoat--;
         }
 
     }
@@ -119,10 +105,10 @@ public abstract class AbstractGameEngine implements GameEngine{
 
     @Override
     public void resetGame() {
-        for(GameObject gameObject : gameObjects.values()){
-            gameObject.setLocation(Location.START);
-            boatLocation = Location.START;
+        for(GameObject currentObject : gameObjects.values()) {
+            currentObject.setLocation(Location.START);
         }
+        boatLocation = Location.START;
     }
 
 }

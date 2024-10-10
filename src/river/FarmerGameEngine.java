@@ -58,15 +58,6 @@ public class FarmerGameEngine extends AbstractGameEngine {
     }
 
     @Override
-    public void resetGame() {
-        gameObjects.get(WOLF).setLocation(Location.START);
-        gameObjects.get(GOOSE).setLocation(Location.START);
-        gameObjects.get(BEANS).setLocation(Location.START);
-        gameObjects.get(FARMER).setLocation(Location.START);
-        boatLocation = Location.START;
-    }
-
-    @Override
     public List<Item> getItems() {
         return itemList;
     }
