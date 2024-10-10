@@ -282,11 +282,18 @@ public class RiverGUI extends JPanel implements MouseListener {
             }
         }
         if (boatRect.contains(e.getPoint())) {
-            //TODO - refactor to work with isDriver()
-            if (engine.getBoatLocation().isAtStart() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
+
+            boolean driverOnBoat = false;
+            for(Item item : Item.values()){
+                if(engine.getItemLocation(item).isOnBoat() && engine.getItemIsDriver(item)){
+                    driverOnBoat = true;
+                }
+            }
+
+            if (engine.getBoatLocation().isAtStart() && driverOnBoat) {
                 engine.rowBoat();
             }
-            else if (engine.getBoatLocation().isAtFinish() && engine.getItemLocation(Item.ITEM_3).isOnBoat()) {
+            else if (engine.getBoatLocation().isAtFinish() && driverOnBoat) {
                 engine.rowBoat();
             }
         }
