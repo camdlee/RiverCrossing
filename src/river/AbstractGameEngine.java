@@ -84,7 +84,6 @@ public abstract class AbstractGameEngine implements GameEngine{
                 } else {
                     boatLocation = Location.START;
                 }
-                System.out.println("New boat location: " + boatLocation);
                 break;
             }
         }

@@ -43,19 +43,14 @@ public class MonsterGameEngine extends AbstractGameEngine{
 
     }
 
+
     @Override
     public boolean gameIsLost() {
-
-        // game is lost when monsters outnumber the munchkins
-        // however, if objects are on the boat and that boat, that number counts towards the number on that side
-        // boat location adds to
         int numMonstersOnLeft = 0, numMunchkinsOnLeft = 0;
         int numMonstersOnRight = 0, numMunchkinsOnRight = 0;
 
-
-        // loop through gameObjects to see all their locations
         for(Item item : itemList){
-
+            Location currentLocation = gameObjects.get(item).getLocation();
             if(gameObjects.get(item).getLocation().isAtStart()){
                 if(gameObjects.get(item).getLabel().contains("M")){
                     numMonstersOnLeft++;
@@ -97,6 +92,7 @@ public class MonsterGameEngine extends AbstractGameEngine{
         }
         return false;
     }
+
 
     @Override
     public List<Item> getItems() {
