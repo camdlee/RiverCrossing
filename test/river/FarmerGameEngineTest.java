@@ -24,7 +24,7 @@ public class FarmerGameEngineTest {
     @Test
     public void testObjectCallThroughs() {
 
-        Assert.assertEquals("F", engine.getItemLabel(FARMER));
+        Assert.assertEquals("", engine.getItemLabel(FARMER));
         Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
         Assert.assertEquals(Color.MAGENTA, engine.getItemColor(FARMER));
 
@@ -43,11 +43,35 @@ public class FarmerGameEngineTest {
     }
 
     @Test
+    public void testGetItemLabels() {
+        Assert.assertEquals("", engine.getItemLabel(FARMER));
+        Assert.assertEquals("W", engine.getItemLabel(WOLF));
+        Assert.assertEquals("G", engine.getItemLabel(GOOSE));
+        Assert.assertEquals("B", engine.getItemLabel(BEANS));
+    }
+
+    @Test
+    public void testGetItemColor() {
+        Assert.assertEquals(Color.MAGENTA, engine.getItemColor(FARMER));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(WOLF));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(GOOSE));
+        Assert.assertEquals(Color.CYAN, engine.getItemColor(BEANS));
+    }
+
+    @Test
     public void testGetItemIsDriver(){
         Assert.assertTrue(engine.getItemIsDriver(FARMER));
         Assert.assertFalse(engine.getItemIsDriver(GOOSE));
         Assert.assertFalse(engine.getItemIsDriver(WOLF));
         Assert.assertFalse(engine.getItemIsDriver(BEANS));
+    }
+
+    @Test
+    public void testGetItemLocation(){
+        Assert.assertEquals(Location.START, engine.getItemLocation(FARMER));
+        Assert.assertEquals(Location.START, engine.getItemLocation(WOLF));
+        Assert.assertEquals(Location.START, engine.getItemLocation(GOOSE));
+        Assert.assertEquals(Location.START, engine.getItemLocation(BEANS));
     }
 
     @Test
@@ -116,6 +140,42 @@ public class FarmerGameEngineTest {
         Assert.assertEquals(engine.getItemLocation(FARMER), Location.BOAT);
     }
 
+    @Test
+    public void testUnloadBoat(){
+        engine.loadBoat(BEANS);
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.BOAT);
+        engine.unloadBoat(BEANS);
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.START);
+
+        engine.loadBoat(GOOSE);
+        Assert.assertEquals(engine.getItemLocation(GOOSE), Location.BOAT);
+        engine.unloadBoat(GOOSE);
+        Assert.assertEquals(engine.getItemLocation(GOOSE), Location.START);
+
+        engine.loadBoat(WOLF);
+        Assert.assertEquals(engine.getItemLocation(WOLF), Location.BOAT);
+        engine.unloadBoat(WOLF);
+        Assert.assertEquals(engine.getItemLocation(WOLF), Location.START);
+
+        engine.loadBoat(FARMER);
+        Assert.assertEquals(engine.getItemLocation(FARMER), Location.BOAT);
+        engine.unloadBoat(FARMER);
+        Assert.assertEquals(engine.getItemLocation(FARMER), Location.START);
+    }
+
+    @Test
+    public void testRowBoat(){
+        Assert.assertEquals(engine.getBoatLocation(), Location.START);
+
+        engine.loadBoat(BEANS);
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.BOAT);
+        engine.rowBoat();
+        Assert.assertEquals(engine.getBoatLocation(), Location.START);
+
+        engine.loadBoat(FARMER);
+        engine.rowBoat();
+        Assert.assertEquals(engine.getBoatLocation(), Location.FINISH);
+    }
 
     @Test
     public void testMidTransport() {
@@ -135,18 +195,16 @@ public class FarmerGameEngineTest {
     }
 
     @Test
-    public void testWinningGame() {
+    public void testGameIsWon() {
 
-        // transport the goose
         engine.loadBoat(GOOSE);
         engine.loadBoat(FARMER);
         engine.rowBoat();
-//        System.out.println(engine.getItemLocation(FARMER));
+
         engine.unloadBoat(GOOSE);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        // go back alone
+
         engine.rowBoat();
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
@@ -156,39 +214,29 @@ public class FarmerGameEngineTest {
         engine.unloadBoat(BEANS);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        //load goose back onto boat
+
         engine.loadBoat(GOOSE);
         engine.rowBoat();
         engine.unloadBoat(GOOSE);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        //load wolf onto boat
+
         engine.loadBoat(WOLF);
         engine.rowBoat();
         engine.unloadBoat(WOLF);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        // go back alone
+
         engine.rowBoat();
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
-//        System.out.println(engine.getItemLocation(FARMER));
-        //load goose back onto boat
+
         engine.loadBoat(GOOSE);
         engine.rowBoat();
         engine.unloadBoat(GOOSE);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertFalse(engine.gameIsWon());
 
-//        System.out.println(engine.getItemLocation(BEANS));
-//        System.out.println(engine.getItemLocation(GOOSE));
-//        System.out.println(engine.getItemLocation(WOLF));
-//        System.out.println(engine.getItemLocation(FARMER));
-
-        // unload farmer
         engine.unloadBoat(FARMER);
         Assert.assertFalse(engine.gameIsLost());
         Assert.assertTrue(engine.gameIsWon());
@@ -196,7 +244,7 @@ public class FarmerGameEngineTest {
     }
 
     @Test
-    public void testLosingGame() {
+    public void testLosingWolfGooseGame() {
         // transport the goose
         engine.loadBoat(GOOSE);
         engine.loadBoat(FARMER);
@@ -212,36 +260,70 @@ public class FarmerGameEngineTest {
         engine.loadBoat(WOLF);
         engine.rowBoat();
         engine.unloadBoat(WOLF);
+        engine.rowBoat();
         Assert.assertTrue(engine.gameIsLost());
+    }
+
+    @Test
+    public void testLosingBeansGooseGame() {
+        engine.loadBoat(WOLF);
+        engine.loadBoat(FARMER);
+        engine.rowBoat();
+        Assert.assertTrue(engine.gameIsLost());
+        Assert.assertFalse(engine.gameIsWon());
+    }
+
+    @Test
+    public void resetGame(){
+        engine.setItemLocation(BEANS, Location.FINISH);
+        engine.setItemLocation(GOOSE, Location.FINISH);
+        engine.setItemLocation(WOLF, Location.FINISH);
+        engine.setItemLocation(FARMER, Location.FINISH);
+
+        engine.boatLocation = Location.FINISH;
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.FINISH);
+        Assert.assertEquals(engine.getItemLocation(GOOSE), Location.FINISH);
+        Assert.assertEquals(engine.getItemLocation(WOLF), Location.FINISH);
+        Assert.assertEquals(engine.getItemLocation(FARMER), Location.FINISH);
+
+        engine.loadBoat(GOOSE);
+        Assert.assertEquals(engine.numObjectsOnBoat, 1);
+
+        engine.resetGame();
+
+        Assert.assertEquals(engine.getItemLocation(BEANS), Location.START);
+        Assert.assertEquals(engine.getItemLocation(GOOSE), Location.START);
+        Assert.assertEquals(engine.getItemLocation(WOLF), Location.START);
+        Assert.assertEquals(engine.getItemLocation(FARMER), Location.START);
+        Assert.assertEquals(engine.getBoatLocation(), Location.START);
+        Assert.assertEquals(engine.numObjectsOnBoat, 0);
     }
 
     @Test
     public void testError() {
 
-        FarmerGameEngine engine = new FarmerGameEngine();
-
-        // transport the goose
         engine.loadBoat(GOOSE);
         engine.rowBoat();
+        Assert.assertEquals(Location.START, engine.getBoatLocation());
         engine.unloadBoat(GOOSE);
-        Assert.assertFalse(engine.gameIsLost());
-        Assert.assertFalse(engine.gameIsWon());
 
+        engine.loadBoat(FARMER);
+        engine.rowBoat();
         // save the state
-        Location topLoc = engine.getItemLocation(WOLF);
-        Location midLoc = engine.getItemLocation(GOOSE);
-        Location bottomLoc = engine.getItemLocation(BEANS);
-        Location playerLoc = engine.getItemLocation(FARMER);
+        Location wolfLoc = engine.getItemLocation(WOLF);
+        Location gooseLoc = engine.getItemLocation(GOOSE);
+        Location beansLoc = engine.getItemLocation(BEANS);
+        Location farmerLoc = engine.getItemLocation(FARMER);
 
         // This action should do nothing since the wolf is not on the same shore as the
         // boat
         engine.loadBoat(WOLF);
 
         // check that the state has not changed
-        Assert.assertEquals(topLoc, engine.getItemLocation(WOLF));
-        Assert.assertEquals(midLoc, engine.getItemLocation(GOOSE));
-        Assert.assertEquals(bottomLoc, engine.getItemLocation(BEANS));
-        Assert.assertEquals(playerLoc, engine.getItemLocation(FARMER));
+        Assert.assertNotSame(engine.boatLocation, engine.getItemLocation(WOLF));
+        Assert.assertEquals(gooseLoc, engine.getItemLocation(GOOSE));
+        Assert.assertEquals(beansLoc, engine.getItemLocation(BEANS));
+        Assert.assertEquals(farmerLoc, engine.getItemLocation(FARMER));
     }
 
     @Test
