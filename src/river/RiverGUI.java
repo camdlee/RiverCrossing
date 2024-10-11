@@ -32,18 +32,12 @@ public class RiverGUI extends JPanel implements MouseListener {
     private final int finishBoatX = 550;
     private final int finishBaseX = 670;
 
-//    // Coordinate difference between start and finish locations of items
-//    private final int itemXCoordDifference = 650;
-//    private final int boatXCoordDifference = 410;
-
-    //
     int[] dx = { 0, 60, 0, 60, 0, 60 };
     int[] dy = { 0, 0, -60, -60, -120, -120 };
 
     private Rectangle boatRect;
 
-    // Map used to associate each item with it's own rectangle
-    private Map<Item, Rectangle> itemRectMap = new HashMap<Item, Rectangle>();
+    private Map<Item, Rectangle> itemRectMap = new HashMap<>();
 
 
     private final Rectangle farmerGameButtonRect = new Rectangle(275, 120, 100, 30);
@@ -280,6 +274,8 @@ public class RiverGUI extends JPanel implements MouseListener {
             return;
         }
 
+        boolean driverOnBoat = false;
+
         for(Item item : currentGameEngine.getItems()){
             Rectangle itemRect = itemRectMap.get(item);
             if(itemRect.contains(e.getPoint())){
@@ -288,6 +284,9 @@ public class RiverGUI extends JPanel implements MouseListener {
                 }
                 else if (currentGameEngine.getItemLocation(item).isOnBoat()){
                     currentGameEngine.unloadBoat(item);
+                    if (currentGameEngine.gameObjects.get(item).isDriver()){
+                        driverOnBoat = false;
+                    }
                 }
                 else if (currentGameEngine.getItemLocation(item).isAtFinish() && !currentGameEngine.getItemLocation(item).isOnBoat()){
                     currentGameEngine.loadBoat(item);
@@ -297,25 +296,25 @@ public class RiverGUI extends JPanel implements MouseListener {
             }
         }
         if (boatRect.contains(e.getPoint())) {
-
-            boolean driverOnBoat = false;
             for(Item item : currentGameEngine.getItems()){
                 if(currentGameEngine.getItemLocation(item).isOnBoat() && currentGameEngine.getItemIsDriver(item)){
                     driverOnBoat = true;
                 }
             }
-
             if (currentGameEngine.getBoatLocation().isAtStart() && driverOnBoat) {
                 currentGameEngine.rowBoat();
             }
             else if (currentGameEngine.getBoatLocation().isAtFinish() && driverOnBoat) {
                 currentGameEngine.rowBoat();
             }
+            repaint();
         }
         else {
+            repaint();
             return;
         }
         repaint();
+        return;
     }
 
 

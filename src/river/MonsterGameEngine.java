@@ -43,71 +43,59 @@ public class MonsterGameEngine extends AbstractGameEngine{
 
     }
 
-    //TODO - mechanics on how to lose is different than FarmerGameEngine
     @Override
     public boolean gameIsLost() {
 
-
         // game is lost when monsters outnumber the munchkins
         // however, if objects are on the boat and that boat, that number counts towards the number on that side
+        // boat location adds to
+        int numMonstersOnLeft = 0, numMunchkinsOnLeft = 0;
+        int numMonstersOnRight = 0, numMunchkinsOnRight = 0;
 
-        for(Location currentLocation : Location.values()){
-            int numMonsters = 0;
-            int numMunchkins = 0;
 
-            for (GameObject gameObject : gameObjects.values()) {
-                if(gameObject.getLabel().contains("MN")){
-                    if (gameObject.getLocation().equals(currentLocation)){
-                        numMonsters++;
-                    }
-                    if (gameObject.getLocation().isOnBoat() && boatLocation.equals(currentLocation)){
-                        numMonsters++;
-                    }
-                } else if (gameObject.getLabel().contains("MK")){
-                    if (gameObject.getLocation().equals(currentLocation)){
-                        numMunchkins++;
-                    }
-                    if (gameObject.getLocation().isOnBoat() && boatLocation.equals(currentLocation)){
-                        numMunchkins++;
-                    }
+        // loop through gameObjects to see all their locations
+        for(Item item : itemList){
+
+            if(gameObjects.get(item).getLocation().isAtStart()){
+                if(gameObjects.get(item).getLabel().contains("M")){
+                    numMonstersOnLeft++;
                 }
-
+                if(gameObjects.get(item).getLabel().contains("K")){
+                    numMunchkinsOnLeft++;
+                }
             }
-
-            if(numMonsters > numMunchkins){
-                return true;
+            if(gameObjects.get(item).getLocation().isOnBoat() && boatLocation.equals(Location.START)){
+                if(gameObjects.get(item).getLabel().contains("M")){
+                    numMonstersOnLeft++;
+                }
+                if(gameObjects.get(item).getLabel().contains("K")){
+                    numMunchkinsOnLeft++;
+                }
+            }
+            if(gameObjects.get(item).getLocation().isAtFinish()){
+                if(gameObjects.get(item).getLabel().contains("M")){
+                    numMonstersOnRight++;
+                }
+                if(gameObjects.get(item).getLabel().contains("K")){
+                    numMunchkinsOnRight++;
+                }
+            }
+            if(gameObjects.get(item).getLocation().isOnBoat() && boatLocation.equals(Location.FINISH)){
+                if(gameObjects.get(item).getLabel().contains("M")){
+                    numMonstersOnRight++;
+                }
+                if(gameObjects.get(item).getLabel().contains("K")){
+                    numMunchkinsOnRight++;
+                }
             }
         }
+        if(numMonstersOnLeft > numMunchkinsOnLeft && numMunchkinsOnLeft > 0){
+            return true;
+        }
+        if(numMonstersOnRight > numMunchkinsOnRight && numMunchkinsOnRight > 0){
+            return true;
+        }
         return false;
-
-        // loop through gameObjects and see where all the objects are
-//        for(GameObject obj : gameObjects.values()) {
-//            if(obj.getLocation().isAtStart() && obj.getLabel().contains("MN")){
-//                numMunchkins++;
-//            }
-//        }
-
-//        if (numMonsters > numMunchkins){
-//            return true;
-//        }
-//
-//
-//        if (gameObjects.get(MUNCHKIN1).getLocation().isOnBoat()) {
-//            return false;
-//        }
-//        if (gameObjects.get(MUNCHKIN1).getLocation() == gameObjects.get(MUNCHKIN2).getLocation()) {
-//            return false;
-//        }
-//        if (gameObjects.get(MUNCHKIN1).getLocation() == boatLocation) {
-//            return false;
-//        }
-//        if (gameObjects.get(MUNCHKIN1).getLocation() == gameObjects.get(MONSTER2).getLocation()) {
-//            return true;
-//        }
-//        if (gameObjects.get(MUNCHKIN1).getLocation() == gameObjects.get(MONSTER1).getLocation()) {
-//            return true;
-//        }
-//        return false;
     }
 
     @Override

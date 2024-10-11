@@ -55,11 +55,11 @@ public abstract class AbstractGameEngine implements GameEngine{
         GameObject currentObject = gameObjects.get(item);
 
         if (currentObject.getLocation() == boatLocation) {
-
             if(numObjectsOnBoat < 2){
                 currentObject.setLocation(Location.BOAT);
                 numObjectsOnBoat++;
             }
+
         }
     }
 
@@ -84,6 +84,8 @@ public abstract class AbstractGameEngine implements GameEngine{
                 } else {
                     boatLocation = Location.START;
                 }
+                System.out.println("New boat location: " + boatLocation);
+                break;
             }
         }
     }
