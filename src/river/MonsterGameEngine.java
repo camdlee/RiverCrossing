@@ -1,5 +1,6 @@
 package river;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -17,12 +18,12 @@ public class MonsterGameEngine extends AbstractGameEngine{
         gameObjects = new HashMap<>();
         itemList = new ArrayList<>(Item.values().length);
 
-        gameObjects.put(MONSTER1, new GameObject("MN1", Location.START));
-        gameObjects.put(MUNCHKIN1, new GameObject("MK1", Location.START));
-        gameObjects.put(MONSTER2, new GameObject("MN2", Location.START));
-        gameObjects.put(MUNCHKIN2, new GameObject("MK2", Location.START));
-        gameObjects.put(MONSTER3, new GameObject("MN3", Location.START));
-        gameObjects.put(MUNCHKIN3, new GameObject("MK3", Location.START));
+        gameObjects.put(MONSTER1, new GameObject("M1", Location.START));
+        gameObjects.put(MUNCHKIN1, new GameObject("K1", Location.START));
+        gameObjects.put(MONSTER2, new GameObject("M2", Location.START));
+        gameObjects.put(MUNCHKIN2, new GameObject("K2", Location.START));
+        gameObjects.put(MONSTER3, new GameObject("M3", Location.START));
+        gameObjects.put(MUNCHKIN3, new GameObject("K3", Location.START));
 
         itemList.add(MONSTER1);
         itemList.add(MUNCHKIN1);
@@ -33,7 +34,13 @@ public class MonsterGameEngine extends AbstractGameEngine{
 
         for(Item item : itemList){
             gameObjects.get(item).setDriver();
+            if(gameObjects.get(item).getLabel().contains("M")){
+                gameObjects.get(item).setColor(Color.CYAN);
+            } else {
+                gameObjects.get(item).setColor(Color.GREEN);
+            }
         }
+
     }
 
     //TODO - mechanics on how to lose is different than FarmerGameEngine

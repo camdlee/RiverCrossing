@@ -113,7 +113,7 @@ public class RiverGUI extends JPanel implements MouseListener {
     }
 
     public void refreshItemRectangles(){
-
+        int itemsOnBoat = 0;
         for(Item item : currentGameEngine.getItems()){
 
             int index = item.ordinal();
@@ -123,16 +123,16 @@ public class RiverGUI extends JPanel implements MouseListener {
                 itemRectMap.get(item).setLocation(finishBaseX + dx[index], startBaseY + dy[index]);
             }
 
-            //TODO - Revise 2 seater implementation
-            if(currentGameEngine.getItemLocation(item).isOnBoat()){
 
-                int boatOffsetX = (currentGameEngine.numObjectsOnBoat-1) * 60;
+            if(currentGameEngine.getItemLocation(item).isOnBoat()){
+                int boatOffsetX = (itemsOnBoat == 0) ? 0 : 60;
                 int boatOffsetY = -60;
                 if(currentGameEngine.getBoatLocation().isAtStart()) {
                     itemRectMap.get(item).setLocation(startBoatX + boatOffsetX, startBoatY + boatOffsetY);
                 } else {
                     itemRectMap.get(item).setLocation(finishBoatX + boatOffsetX, startBoatY + boatOffsetY);
                 }
+                itemsOnBoat++;
             }
         }
     }
@@ -164,35 +164,25 @@ public class RiverGUI extends JPanel implements MouseListener {
         g.fillRect(boatRect.x, boatRect.y, boatRect.width, boatRect.height);
     }
 
-    // function that paints any rectangle (items and restart button)
+
     public void paintRectangle(Graphics g, Color color, String label, Rectangle rect){
 
-        // set color, set origin point of rect, set size of rect
         g.setColor(color);
         g.fillRect(rect.x, rect.y, rect.width, rect.height);
 
-        // Driver does not need string label, color is different
-        // Conditional checks if the current item is not
-        // TODO: refactor to not use label - should depend on isDriver()
-        if(!label.equalsIgnoreCase(currentGameEngine.getItemLabel(Item.ITEM_3))){
-            // adding string character to inside of rectangle
-            g.setColor(Color.BLACK);
-            String labelFirstChar = String.valueOf(label.charAt(0));
+        g.setColor(Color.BLACK);
+        int fontSize = (rect.height >= 40) ? 30 : 18;
+        g.setFont(new Font("Verdana", Font.BOLD, fontSize));
+        FontMetrics fm = g.getFontMetrics();
+        int strXCoord = rect.x + rect.width / 2 - fm.stringWidth(label) / 2;
+        int strYCoord = rect.y + rect.height / 2 + fontSize / 2 - 4;
+        g.drawString(label, strXCoord, strYCoord);
 
-            int fontSize = (rect.height >= 40) ? 36 : 18;
-            g.setFont(new Font("Verdana", Font.BOLD, fontSize));
-            FontMetrics fm = g.getFontMetrics();
-            int strXCoord = rect.x + rect.width / 2 - fm.stringWidth(labelFirstChar) / 2;
-            int strYCoord = rect.y + rect.height / 2 + fontSize / 2 - 4;
-            // print statement for debugging
-//            System.out.println("Current Location: x= " + strXCoord + ", y= " + strYCoord);
-            g.drawString(labelFirstChar, strXCoord, strYCoord);
-        }
     }
 
     public void paintStringInRectangle(String str, int x, int y, int width, int height, Graphics g) {
         g.setColor(Color.BLACK);
-        int fontSize = (height >= 40) ? 36 : 18;
+        int fontSize = (height >= 40) ? 30 : 18;
         g.setFont(new Font("Verdana", Font.BOLD, fontSize));
         FontMetrics fm = g.getFontMetrics();
         int strXCoord = x + width / 2 - fm.stringWidth(str) / 2;
@@ -281,6 +271,7 @@ public class RiverGUI extends JPanel implements MouseListener {
                 repaint();
             }
             if(this.monsterGameButtonRect.contains(e.getPoint())){
+                currentGameEngine.resetGame();
                 currentGameEngine = new MonsterGameEngine();
                 restart = false;
                 initializeItemRectMap();

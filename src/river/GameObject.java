@@ -33,6 +33,10 @@ public class GameObject {
         return color;
         }
 
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
     public boolean isDriver() {
         return isDriver;
     }

@@ -19,7 +19,7 @@ public class FarmerGameEngine extends AbstractGameEngine {
         gameObjects.put(WOLF, new GameObject("W", Location.START));
         gameObjects.put(GOOSE, new GameObject("G", Location.START));
         gameObjects.put(BEANS, new GameObject("B", Location.START));
-        gameObjects.put(FARMER, new GameObject("F", Location.START));
+        gameObjects.put(FARMER, new GameObject("", Location.START));
 
         itemList.add(BEANS);
         itemList.add(GOOSE);
