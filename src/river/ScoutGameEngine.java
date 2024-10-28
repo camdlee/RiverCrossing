@@ -41,24 +41,29 @@ public class ScoutGameEngine extends AbstractGameEngine {
     }
 
     @Override
-    public boolean gameIsLost() {
+    public void loadBoat(Item item) {
+        GameObject currentObject = gameObjects.get(item);
 
-        if (gameObjects.get(GOOSE).getLocation().isOnBoat()) {
-            return false;
+        if (currentObject.getLocation() != boatLocation) return;
+        if (currentObject.getLabel().contains("B")){
+            int numOfBeavers = 0;
+            for (GameObject gameObject : gameObjects.values()) {
+                if (gameObject.getLabel().contains("E") && gameObject.getLocation().isOnBoat()){
+                    return;
+                } else if (gameObject.getLocation().isOnBoat()) {
+                    numOfBeavers++;
+                }
+            }
+
+            if (numOfBeavers <= 1) {
+                currentObject.setLocation(Location.BOAT);
+                numObjectsOnBoat++;
+            }
         }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(FARMER).getLocation()) {
-            return false;
+        if (currentObject.getLabel().contains("E") && numObjectsOnBoat == 0){
+            currentObject.setLocation(Location.BOAT);
+            numObjectsOnBoat++;
         }
-        if (gameObjects.get(GOOSE).getLocation() == boatLocation) {
-            return false;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(WOLF).getLocation()) {
-            return true;
-        }
-        if (gameObjects.get(GOOSE).getLocation() == gameObjects.get(BEANS).getLocation()) {
-            return true;
-        }
-        return false;
     }
 
     @Override
