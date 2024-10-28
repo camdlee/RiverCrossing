@@ -272,17 +272,19 @@ public class RiverGUI extends JPanel implements MouseListener {
         if (restart) {
             if (this.farmerGameButtonRect.contains(e.getPoint())) {
                 currentGameEngine.resetGame();
-                restart = false;
-                initializeItemRectMap();
-                repaint();
             }
             if(this.monsterGameButtonRect.contains(e.getPoint())){
                 currentGameEngine.resetGame();
                 currentGameEngine = new MonsterGameEngine();
-                restart = false;
-                initializeItemRectMap();
-                repaint();
             }
+            if (this.scoutGameButtonRect.contains(e.getPoint())) {
+                currentGameEngine.resetGame();
+                currentGameEngine = new ScoutGameEngine();
+            }
+
+            restart = false;
+            initializeItemRectMap();
+            repaint();
             return;
         }
 
