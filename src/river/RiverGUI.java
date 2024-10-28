@@ -40,8 +40,10 @@ public class RiverGUI extends JPanel implements MouseListener {
     private Map<Item, Rectangle> itemRectMap = new HashMap<>();
 
 
-    private final Rectangle farmerGameButtonRect = new Rectangle(275, 120, 100, 30);
-    private final Rectangle monsterGameButtonRect = new Rectangle(425, 120, 100, 30);
+    private final Rectangle farmerGameButtonRect = new Rectangle(225, 120, 100, 30);
+    private final Rectangle monsterGameButtonRect = new Rectangle(375, 120, 100, 30);
+    private final Rectangle scoutGameButtonRect = new Rectangle(525, 120, 100, 30);
+
 
     // ==========================================================
     // Private Fields
@@ -102,6 +104,7 @@ public class RiverGUI extends JPanel implements MouseListener {
             message += "\n Choose a new game.";
             paintFarmerGameButton(g);
             paintMonsterGameButton(g);
+            paintScoutGameButton(g);
         }
         paintMessage(message, g);
     }
@@ -209,6 +212,15 @@ public class RiverGUI extends JPanel implements MouseListener {
         paintRectangle(monsterGameButtonRect, g);
         paintStringInRectangle("Monster", monsterGameButtonRect.x, monsterGameButtonRect.y, monsterGameButtonRect.width,
                 monsterGameButtonRect.height, g);
+    }
+
+    public void paintScoutGameButton(Graphics g) {
+        g.setColor(Color.BLACK);
+        paintBorder(scoutGameButtonRect, 3, g);
+        g.setColor(Color.PINK);
+        paintRectangle(scoutGameButtonRect, g);
+        paintStringInRectangle("Scout", scoutGameButtonRect.x, scoutGameButtonRect.y, scoutGameButtonRect.width,
+                scoutGameButtonRect.height, g);
     }
 
     public void paintBorder(Rectangle r, int thickness, Graphics g) {
