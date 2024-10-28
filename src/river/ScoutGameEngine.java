@@ -1,5 +1,6 @@
 package river;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -7,34 +8,35 @@ import java.util.List;
 
 public class ScoutGameEngine extends AbstractGameEngine {
 
-    private final Item BEANS = Item.ITEM_0;
-    private final Item GOOSE = Item.ITEM_1;
-    private final Item WOLF = Item.ITEM_2;
-    private final Item FARMER = Item.ITEM_3;
+    private final Item BEAVER_1 = Item.ITEM_0;
+    private final Item BEAVER_2 = Item.ITEM_1;
+    private final Item BEAVER_3 = Item.ITEM_2;
+    private final Item EXPLORER_1 = Item.ITEM_3;
+    private final Item EXPLORER_2 = Item.ITEM_4;
 
     public ScoutGameEngine() {
         super();
         gameObjects = new HashMap<>();
-        itemList = new ArrayList<>(Item.values().length - 2);
-        gameObjects.put(WOLF, new GameObject("W", Location.START));
-        gameObjects.put(GOOSE, new GameObject("G", Location.START));
-        gameObjects.put(BEANS, new GameObject("B", Location.START));
-        gameObjects.put(FARMER, new GameObject("", Location.START));
+        itemList = new ArrayList<>(Item.values().length - 1);
+        gameObjects.put(BEAVER_1, new GameObject("B1", Location.START));
+        gameObjects.put(BEAVER_2, new GameObject("B2", Location.START));
+        gameObjects.put(BEAVER_3, new GameObject("B3", Location.START));
+        gameObjects.put(EXPLORER_1, new GameObject("E1", Location.START));
+        gameObjects.put(EXPLORER_2, new GameObject("E2", Location.START));
 
-        itemList.add(BEANS);
-        itemList.add(GOOSE);
-        itemList.add(WOLF);
-        itemList.add(FARMER);
+        itemList.add(BEAVER_1);
+        itemList.add(BEAVER_2);
+        itemList.add(BEAVER_3);
+        itemList.add(EXPLORER_1);
+        itemList.add(EXPLORER_2);
 
-        gameObjects.get(FARMER).setDriver();
-    }
-
-    public void transport(Item id){
-        GameObject currentObject = gameObjects.get(id);
-        if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.START){
-            boatLocation = Location.FINISH;
-        } else if(currentObject.getLocation() == Location.BOAT && boatLocation == Location.FINISH){
-            boatLocation = Location.START;
+        for(Item item : itemList){
+            gameObjects.get(item).setDriver();
+            if(gameObjects.get(item).getLabel().contains("B")){
+                gameObjects.get(item).setColor(Color.PINK);
+            } else {
+                gameObjects.get(item).setColor(Color.WHITE);
+            }
         }
     }
 
